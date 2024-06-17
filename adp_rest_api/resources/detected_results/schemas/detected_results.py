@@ -1,10 +1,12 @@
-from marshmallow import fields, Schema
+from marshmallow import fields, Schema, INCLUDE, EXCLUDE
 
 from adp_rest_api.resources.base_schemas import BaseSchema
 
 
 class DetectedResultsSchema(Schema):
     # __envelope__ = {"single": "detected_result", "many": "detected_results"}
+    class Meta:
+        unknown = EXCLUDE
     detection_id = fields.Integer(required=True)
     start_time = fields.DateTime(required=True, load_only=True)
     end_time = fields.DateTime(required=True, load_only=True)
@@ -35,6 +37,7 @@ class DetectedResultsSchema(Schema):
 class PaginationSchema(Schema):
     class Meta:
         ordered = True
+        unknown = INCLUDE
     has_next = fields.Boolean(dump_only=True)
     has_prev = fields.Boolean(dump_only=True)
     next_num = fields.Integer(dump_only=True)
