@@ -3,7 +3,7 @@ from marshmallow import fields, Schema
 from adp_rest_api.resources.base_schemas import BaseSchema
 
 
-class DetectedResultsSchema(BaseSchema):
+class DetectedResultsSchema(Schema):
     # __envelope__ = {"single": "detected_result", "many": "detected_results"}
     detection_id = fields.Integer(required=True)
     start_time = fields.DateTime(required=True, load_only=True)
