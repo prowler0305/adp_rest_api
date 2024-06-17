@@ -3,7 +3,7 @@
   value:
   - name: app_env
     value: ${APP_ENV}
-  - name: db_url
+  - name: db_host
     value: ${POSTGRES_HOST}
   - name: db_port
     value: ${POSTGRES_PORT}
