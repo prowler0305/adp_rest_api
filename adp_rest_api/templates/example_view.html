@@ -1,0 +1,76 @@
+
+{% extends 'base.html' %}
+<body>
+{% block content %}
+<div class="container-fluid">
+    <div class="jumbotron">
+
+        <h1 class="display-4">Welcome to Adp_rest_api</h1>
+
+        <p>This is a project generated using the USCC Flask Project Bootstrap Templater. It includes the following extension utilities built right in based on how this project was generated:</p>
+        <ul>
+            <li>Bootstrap 4.3</li>
+
+
+            <li>Flask-SQLAlchemy</li>
+            <ul>
+                <li>with Flask-Script</li>
+                <li>with Flask-Migrate</li>
+            </ul>
+
+<li>Flask-Restful</li>
+
+
+        </ul>
+        <a class="btn btn-primary btn-lg" href="https://ilscha03-github-01.uscc.com/aspea002/cookiecutter_tutorial" role="button">Learn more</a>
+    </div>
+  <div class="card-deck">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title"><i class="fa fa-fw fa-mobile"></i>Bootstrap</h2>
+        <p class="card-text">Sleek, intuitive, and powerful mobile-first front-end framework for faster and easier web development.</p>
+        <p><a class="btn btn-outline-secondary" href="https://getbootstrap.com/docs/4.3/getting-started/introduction/">Official website &raquo;</a></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title"><i class="fa fa-fw fa-code"></i>Flask-Restful</h2>
+        <p class="card-text">A lightweight extension that adds support for quickly building REST APIs.</p>
+        <p><a class="btn btn-outline-secondary" href="https://flask-restful.readthedocs.io/en/latest/">Official website &raquo;</a></p>
+      </div>
+    </div>
+    
+    
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title"><i class="fa fa-fw fa-database"></i>Flask-SQLAlchemy</h2>
+        <p class="card-text">An extension that adds support for SQLAlchemy to simplify using with Flask by providing useful defaults and extra helpers that make it easier to integrate with databases</p>
+        <p><a class="btn btn-outline-secondary" href="https://flask-sqlalchemy.palletsprojects.com/en/2.x/">Official website &raquo;</a></p>
+      </div>
+        <div class="card-footer">
+            <p>Includes Integration with:</p>
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <h5 class="card-title"><i class="fa fa-fw fa-leaf"></i>Flask-Script</h5>
+                        <p class="card-text">Provides support for writing and/or executing command line scripts. This includes running a web server, customized python shell, scripts to setup your database, and other
+                        command line tasks that belong outside the web application itself. In the Flask world this extension pairs well with the command line capabilities provide by Flask-Migrate.</p>
+                        <p><a class="btn btn-outline-secondary" href="https://flask-script.readthedocs.io/en/latest/">Official website &raquo;</a></p>
+                    </div>
+                    <div class="col">
+                        <h5 class="card-title"><i class="fa fa-fw fa-table"></i>Flask-Migrate</h5>
+                        <p class="card-text">Extension that handles SQLAlchemy database migrations for Flask applications using Alembic via database operations that are made available through the Flask CLI.</p>
+                        <p><a class="btn btn-outline-secondary" href="https://flask-migrate.readthedocs.io/en/latest/">Official website &raquo;</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+  </div>
+</div>
+{% endblock %}
+
+</body>
