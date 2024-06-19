@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from marshmallow import Schema, fields, post_dump
+import json
 
 
 class RequestPathParamsSchema(Schema):
@@ -56,3 +59,56 @@ class BaseSchema(Schema):
     def wrap_with_envelope(self, data, many, **kwargs):
         key = self.get_envelope_key(many)
         return {key: data}
+
+
+class JSON(fields.Field):
+    """
+    This class is intended to provide a mechanism to convert data that has been stored with json.dumps back into a dictionary when retrieved via rest api.
+    """
+    def __init__(self, indent: int | None = None, **kwargs) -> None:
+        super().__init__(**kwargs)
+        # Allow this to be None. It may be set later in the ``_serialize``
+        # or ``_deserialize`` methods. This allows a Schema to dynamically set the
+        # indent, e.g. from a Meta option
+        self.indent = indent
+
+    def _deserialize(self, value, attr, data, **kwargs):
+        """
+        _deserialize is called on marshmallow load side (input information from request)
+        For now this implementation if called assumes that the JSON type object is already a dictionary
+        and needs to be made into a pretty string. (mostly pointless but included for possible future use? maybe
+        relevant for "post" endpoints where the input string can be coerced with specific indent values)
+        :param value: contains the value to be deserialized
+        :param attr: The attribute or key on the data object to be serialized
+        :param data: The raw input data.
+        :param kwargs:
+        :return:
+        """
+        if value:
+            if isinstance(value, dict):
+                try:
+                    return json.dumps(value, indent=self.indent)
+                except ValueError:
+                    return None
+            elif isinstance(value, str):
+                try:
+                    return json.dumps(json.loads(value), indent=self.indent)
+                except ValueError:
+                    return value
+            return value
+        return None
+    def _serialize(self, value, attr, obj, **kwargs):
+        """
+        _serialize is called for the "dump" side in the rest api framework
+        :param value: contains the raw data from the table
+        :param attr: The attribute or key on the obj object to be serialized
+        :param obj: contains the object that value was pulled from
+        :param kwargs:
+        :return:
+        """
+        if value:
+            try:
+                return json.loads(value)
+            except ValueError:
+                return value
+        return None

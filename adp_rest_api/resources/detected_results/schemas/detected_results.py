@@ -1,7 +1,6 @@
 from marshmallow import fields, Schema, INCLUDE, EXCLUDE
 
-from adp_rest_api.resources.base_schemas import BaseSchema
-#from adp_rest_api.resources.base_schemas import BaseSchema,JSON
+from adp_rest_api.resources.base_schemas import BaseSchema,JSON
 
 
 class DetectedResultsSchema(Schema):
@@ -28,7 +27,7 @@ class DetectedResultsSchema(Schema):
     expected_value = fields.Integer(dump_only=True)
     period_group_count = fields.Integer(dump_only=True)
     days_in_baseline = fields.Integer(dump_only=True)
-    meta_data = fields.Str(dump_only=True)
+    meta_data = JSON(dump_only=True)
     published_flag = fields.Boolean(dump_only=True)
     #realtime_transition_date = fields.DateTime(dump_only=True)
     rec_create_date = fields.DateTime(format='%Y-%m-%d %H:%M:%S', dump_only=True)
