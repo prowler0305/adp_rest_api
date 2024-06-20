@@ -1,6 +1,6 @@
 from marshmallow import fields, Schema, INCLUDE, EXCLUDE
 
-from adp_rest_api.resources.base_schemas import BaseSchema,JSON
+from adp_rest_api.resources.base_schemas import JSON
 
 
 class DetectedResultsSchema(Schema):

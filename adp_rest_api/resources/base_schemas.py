@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from marshmallow import Schema, fields, post_dump
 import json
 
@@ -65,7 +63,7 @@ class JSON(fields.Field):
     """
     This class is intended to provide a mechanism to convert data that has been stored with json.dumps back into a dictionary when retrieved via rest api.
     """
-    def __init__(self, indent: int | None = None, **kwargs) -> None:
+    def __init__(self, indent = None, **kwargs) -> None:
         super().__init__(**kwargs)
         # Allow this to be None. It may be set later in the ``_serialize``
         # or ``_deserialize`` methods. This allows a Schema to dynamically set the
