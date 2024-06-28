@@ -4,6 +4,7 @@ from datetime import datetime
 from flask import current_app as adp_rest_api
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.dialects import oracle
+from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.sql.ddl import CreateTable
 
@@ -280,7 +281,6 @@ class PartitionPolicy(db.Model):
         return self.__str__()
 
 
-
 class AdpDetectionDefinition(db.Model):
     detection_id = db.Column(db.BigInteger, server_default=db.text('adp_def_pk_seq.nextval'), primary_key=True, comment='Automatically Generated Key')
     detection_name = db.Column(db.String(256), nullable=False, comment='Adp Definition Name')
@@ -348,33 +348,37 @@ class AdpMethodologyType(db.Model):
     methodology_name = db.Column(db.String(150), nullable=False, unique=True, comment="Descriptive name of the Methodology must be unique")  # INFO: use for existence query
     methodology_status = db.Column(db.String(30), nullable=False, comment="Should be limited to one of Active, Approved, Test, Suspended, Curated, Curated SMA")
     methodology_baseline_query_template = db.Column(db.CLOB(), comment='The query template.  Final output of the query template MUST match expected fieldnames and structure for persisting results to adp_results')
+    methodology_baseline_json = db.Column(db.String(4000), nullable=False, comment='Field for persisting methodology specific key:values that would be applied to all executions of the methodology')
     methodology_realtime_query_template = db.Column(db.CLOB(), comment='The query template.  Final output of the query template MUST match expected fieldnames and structure for persisting results to adp_results')
+    methodology_realtime_json = db.Column(db.String(4000), nullable=False, comment='Field for persisting methodology specific key:values that would be applied to all executions of the methodology')
     owner_email_addr = db.Column(db.String(4000), comment='Email address to contact regarding the ownership of this methodology, us comma to separate addresses')
     supported_by_email_addr = db.Column(db.String(4000), comment='Email address to contact regarding this definition use comma to separate addresses')
     update_by_email_addr = db.Column(db.String(4000), comment='Email address to contact regarding this definition use comma to separate addresses')
-    methodology_baseline_yaml = db.Column(db.CLOB()), comment=''
-    methodology_json = db.Column(db.CLOB(), comment='Field for persisting methodology specific key:values that would be applied to all executions of the methodology')
     methodology_notes = db.Column(db.CLOB(), comment='Field for any notes/comments/helpful information/hints etc.')
     rec_create_date = db.Column(db.DateTime(), comment='Should be set to timestamp record is created and NEVER changed')
     last_update_date = db.Column(db.DateTime(), comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
     adp_definition = db.relationship(AdpDetectionDefinition, backref="methodology_type_detail", lazy=True)
-    __table_args__ = (db.CheckConstraint("METHODOLOGY_JSON IS JSON", name="methodology_is_json"),
+    __table_args__ = (db.CheckConstraint("METHODOLOGY_REAlTIME_JSON IS JSON", name="methodology_realtime_is_json"),
+                      db.CheckConstraint("METHODOLOGY_BASELINE_JSON IS JSON", name="methodology_baseline_is_json"),
                       db.PrimaryKeyConstraint(name="methodology_idx_pk"),)
 
     def __init__(self, methodology_name, methodology_status, methodology_query_template, owner_email_addr,
-                 rec_create_date, adp_type, supported_by_email_addr=None, methodology_json=None, methodology_notes=None,
-                 last_update_date=datetime.utcnow(), update_by_email_addr=None):
+                 rec_create_date, adp_type, supported_by_email_addr=None, methodology_realtime_json=None,
+                 methodology_baseline_json=None, methodology_notes=None, last_update_date=datetime.utcnow(),
+                 update_by_email_addr=None):
         self.methodology_name = methodology_name
         self.methodology_status = methodology_status
         self.methodology_query_template = methodology_query_template
         self.owner_email_addr = owner_email_addr
         self.rec_create_date = rec_create_date
         self.supported_by_email_addr = supported_by_email_addr
-        self.methodology_json = methodology_json
+        self.methodology_realtime_json = methodology_realtime_json if methodology_realtime_json is not None else dict()
+        self.methodology_baseline_json = methodology_baseline_json if methodology_baseline_json is not None else dict()
         self.methodology_notes = methodology_notes
         self.last_update_date = last_update_date
         self.update_by_email_addr = update_by_email_addr
         self.adp_type = adp_type
+
 
 class AdpMeasurements(db.Model):
     """
