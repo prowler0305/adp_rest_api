@@ -8,14 +8,14 @@
         "POSTGRES_PORT": "5480",
         "CPU_LIMIT": "1",
         "MEM_LIMIT": "5Gi",
-        "REPLICAS": "0"
+        "REPLICAS": "0",
+        "DATABASE_NAME": "cn_db"
       },
       "patchFile": "env_kustomize.patch",
       "dev": {
         "params": {
           "APP_ENV": "config.DevelopmentConfig",
-          "REPLICAS": "1",
-          "DATABASE_NAME": "cn_db"
+          "REPLICAS": "1"
         }
       },
       "prod": {
@@ -33,7 +33,8 @@
       },
       "stg": {
         "params": {
-          "APP_ENV": "config.StgConfig"
+          "APP_ENV": "config.StgConfig",
+          "REPLICAS": "1"
         }
       },
       "uat": {
