@@ -10,6 +10,7 @@ from flask_cors import CORS
 from flask_migrate import Migrate, MigrateCommand
 from flask_script import Manager, Server
 
+from adp_rest_api.app_helpers.custom_commands import AdminToken
 from adp_rest_api.models import db
 
 migrate = Migrate()
@@ -28,6 +29,7 @@ def create_app() -> Manager:
     manager = Manager(adp_rest_api)
     migrate.init_app(adp_rest_api, db, compare_type=True)
     manager.add_command("db", MigrateCommand)
+    manager.add_command("admin-token", AdminToken)
     if "runserver" in sys.argv:
         manager.add_command("runserver", Server(use_debugger=adp_rest_api.config.get("DEBUG"),
                                                 threaded=adp_rest_api.config.get('THREADED'),
@@ -39,6 +41,6 @@ def create_app() -> Manager:
         from . import routes, app_handlers
         from adp_rest_api.resources import adp_rest_api_api
         adp_rest_api_api.init_app(adp_rest_api)
-        
+
         adp_rest_api.logger.info(f"App Environment configured with {os.environ.get('app_env')} settings.")
     return manager

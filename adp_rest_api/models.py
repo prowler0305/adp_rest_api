@@ -438,8 +438,7 @@ class AdpBaselineResults(db.Model):
     detection_group = db.Column(db.String(256), primary_key=True, nullable=False,
                                 comment=' Detection Group Instance Name')
     date_time_utc = db.Column(db.DateTime(), primary_key=True, nullable=False, comment='Date/Time UTC')
-    detection_period_group = db.column(db.String(6),
-                                       comment='Group represents the number of seconds since midnight of the date_time_utc')
+    detection_period_group = db.Column(db.String(6), comment='Group represents the number of seconds since midnight of the date_time_utc')
     date_time = db.Column(db.DateTime(), nullable=False, comment='Place holder for Local Date/Time but may be UTC')
     detection_name = db.Column(db.String(256), nullable=False, comment='Name of the detection definition')
     expected_observation_count = db.Column(db.Integer(), nullable=False,
