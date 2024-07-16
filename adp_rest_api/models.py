@@ -469,13 +469,15 @@ class AdpMeasurements(db.Model):
         measurement_value = db.Column(postgresql.NUMERIC, nullable=False, comment='Value for measurement')
     measurement_type = db.Column(db.String(256), primary_key=True, nullable=False,
                                  comment='Type string for the measurement - e.g. duration/recordcount')
+    measurement_json = db.Column(db.String(4000),comment='Extra field to persist jsonified information related to the measurement if needed/desired')
     last_run_utc = db.Column(db.DateTime(), comment='Date/Time used for the processing of this instance')
     rec_create_date = db.Column(db.DateTime(), comment='Record Create Date')
-    __table_args__ = (db.PrimaryKeyConstraint(name="adp_measurements_idx_pk"),)
+    __table_args__ = (db.PrimaryKeyConstraint(name="adp_measurements_idx_pk"),
+                      db.CheckConstraint("MEASUREMENT_JSON IS JSON", name="measurement_json_is_json"),)
 
     def __init__(self, detection_id, time_aggregation, instance_id, measurement_time, measurement_name,
                  measurement_value,
-                 measurement_type, last_run_utc, rec_create_date):
+                 measurement_type, measurement_json, last_run_utc, rec_create_date):
         self.detection_id = detection_id
         self.time_aggregation = time_aggregation
         self.instance_id = instance_id
@@ -483,6 +485,7 @@ class AdpMeasurements(db.Model):
         self.measurement_name = measurement_name
         self.measurement_value = measurement_value
         self.measurement_type = measurement_type
+        self.measurement_json = measurement_json
         self.last_run_utc = last_run_utc
         if rec_create_date is None:
             self.rec_create_date = datetime.utcnow()
