@@ -1,9 +1,9 @@
 from marshmallow import fields, Schema, INCLUDE, EXCLUDE
 
-from adp_rest_api.resources.base_schemas import ResponseJSON
+from adp_rest_api.resources.base_schemas import ResponseJSON, CommonRequestParamsSchema
 
 
-class DetectedResultsSchema(Schema):
+class DetectedResultsSchema(CommonRequestParamsSchema, Schema):
     # __envelope__ = {"single": "detected_result", "many": "detected_results"}
     class Meta:
         ordered = True
@@ -33,7 +33,6 @@ class DetectedResultsSchema(Schema):
     rec_create_date = fields.DateTime(format='%Y-%m-%d %H:%M:%S', dump_only=True)
     detection_name_regex = fields.Str(load_only=True)
     anomalies_only = fields.Boolean(load_only=True)
-
 
 
 class PaginationSchema(Schema):
