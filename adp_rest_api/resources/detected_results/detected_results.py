@@ -2,6 +2,7 @@ import json
 
 from flask import Response, jsonify, current_app as adp_rest_api, request
 from flask_restful import Resource
+from sqlalchemy import desc
 
 from adp_rest_api.models import db, AdpDetectedResults
 from adp_rest_api.resources.detected_results.schemas.detected_results import DetectedResultsSchema, PaginationSchema
@@ -25,7 +26,7 @@ class DetectedResults(Resource):
         if len(request_params) > 0:
             query_filters = list()
             for k, v in request_params.items():
-                if k in ["verbose", "internal_only"]:
+                if k in ["verbose", "internal_only", "sort_descending"]:
                     continue
                 elif k == 'start_time':
                     query_filters.append(AdpDetectedResults.date_time_utc >= v)
@@ -39,7 +40,10 @@ class DetectedResults(Resource):
                     query_filters.append(getattr(AdpDetectedResults, "final_anomaly") == 1)
                 else:
                     query_filters.append(getattr(AdpDetectedResults, k) == v)
-            baked_query = baked_query.filter(*query_filters)
+            if request_params.get("sort_descending"):
+                baked_query = baked_query.filter(*query_filters).order_by(desc(AdpDetectedResults.date_time_utc))
+            else:
+                baked_query = baked_query.filter(*query_filters).order_by(AdpDetectedResults.date_time_utc)
 
         detection_results = baked_query.paginate()
         return jsonify(PaginationSchema().dump(detection_results))

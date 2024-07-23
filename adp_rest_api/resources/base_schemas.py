@@ -41,6 +41,7 @@ class CommonRequestParamsSchema(object):
     """
     internal_only = fields.Boolean(load_default=False)
     verbose = fields.Boolean(load_default=False)
+    sort_descending = fields.Boolean(load_default=False, load_only=True)
 
 
 class BaseSchema(Schema):
