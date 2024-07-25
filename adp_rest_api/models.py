@@ -284,7 +284,7 @@ class AdpDetectionDefinition(db.Model):
     adp_realtime_time_agg_json = db.Column(db.CLOB(),
                                            comment='JSON Parseable parameter structure fro realtime time agg details - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
     adp_unit_label = db.Column(db.String(64), comment='Unit of Measure associated with the adp')
-    adp_methodology_id = db.Column(db.BigInteger, db.ForeignKey("adpmethodologytype.methodology_id"), nullable=False,
+    adp_methodology_id = db.Column(db.BigInteger, db.ForeignKey("adp_methodology_type.methodology_id"), nullable=False,
                                    comment='Foreign Key to ADP build methodology/template')  # INFO: use for existence query
     conn_id = db.Column(db.Integer, db.ForeignKey(ConnectionDefinition.conn_id),
                         comment='Numeric value for the connection to use')
@@ -432,13 +432,14 @@ class AdpMeasurements(db.Model):
 
 
 class AdpBaselineResults(db.Model):
+    __table_args__ = {"schema": "adp_beta"}
     detection_id = db.Column(db.BigInteger, db.ForeignKey(AdpDetectionDefinition.detection_id), primary_key=True,
                              nullable=False)
     time_aggregation = db.Column(db.String(2), primary_key=True, nullable=False, comment=' Time Aggregation ID')
     detection_group = db.Column(db.String(256), primary_key=True, nullable=False,
                                 comment=' Detection Group Instance Name')
     date_time_utc = db.Column(db.DateTime(), primary_key=True, nullable=False, comment='Date/Time UTC')
-    detection_period_group = db.column(db.String(6),
+    detection_period_group = db.Column(db.String(6),
                                        comment='Group represents the number of seconds since midnight of the date_time_utc')
     date_time = db.Column(db.DateTime(), nullable=False, comment='Place holder for Local Date/Time but may be UTC')
     detection_name = db.Column(db.String(256), nullable=False, comment='Name of the detection definition')
@@ -456,7 +457,7 @@ class AdpBaselineResults(db.Model):
     meta_data = db.Column(db.String(4000), comment='Meta data associated with the detection')
     baseline_transition_date = db.Column(db.DateTime(), nullable=False,
                                          comment='Value used as the last timestamp in the baseline window when retrieving the metric value, should be one time_aggregation interval less than the first date_time_utc for the baseline run')
-    uscc_ci_name = db.Column(db.String(256), nullable=False, comment='Name of the USCC CI instance')
+    # uscc_ci_name = db.Column(db.String(256), nullable=False, comment='Name of the USCC CI instance')
     rec_create_date = db.Column(db.DateTime(), nullable=False, comment='Record Create Date')
     last_update_date = db.Column(db.DateTime(), nullable=False, comment='Date of last update')
 
@@ -506,7 +507,7 @@ class AdpDetectedResults(db.Model):
     realtime_transition_date = db.Column(db.TIMESTAMP())
     rec_create_date = db.Column(db.DateTime())
     detection_name = db.Column(db.String(255))
-    uscc_ci_name = db.Column(db.String(255))
+    # uscc_ci_name = db.Column(db.String(255))
 
     def __init__(self, detection_id, detection_group, date_time_utc, detection_period_group, date_time,
                  observation_count,

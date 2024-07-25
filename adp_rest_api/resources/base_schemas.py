@@ -1,17 +1,5 @@
-from marshmallow import Schema, fields, post_dump
+from marshmallow import Schema, fields, post_dump, INCLUDE
 import json
-
-
-class RequestPathParamsSchema(Schema):
-    pass
-
-
-class RequestBodyParamsSchema(Schema):
-    pass
-
-
-class RequestQueryParamsSchema(Schema):
-    pass
 
 
 class CommonRequestParamsSchema(object):
@@ -117,3 +105,17 @@ class ResponseJSON(fields.Field):
             except ValueError:
                 return value
         return None
+
+
+class PaginationSchema(Schema):
+    class Meta:
+        ordered = True
+        unknown = INCLUDE
+    has_next = fields.Boolean(dump_only=True)
+    has_prev = fields.Boolean(dump_only=True)
+    next_num = fields.Integer(dump_only=True)
+    page = fields.Integer(dump_only=True)
+    pages = fields.Integer(dump_only=True)
+    per_page = fields.Integer(dump_only=True)
+    prev_num = fields.Integer(dump_only=True)
+    total = fields.Integer(dump_only=True)

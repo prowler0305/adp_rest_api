@@ -3,7 +3,7 @@ from distutils.util import strtobool
 
 
 class BaseConfig:
-    SECRET_KEY = os.environ.get("adp_rest_api_secret_key") or "brent_did_it"
+    SECRET_KEY = os.environ.get("adp_rest_api_secret_key") or "andrew_did_it"
     JSON_SORT_KEYS = False
     PROPAGATE_EXCEPTIONS = True
     THREADED = True

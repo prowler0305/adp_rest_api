@@ -5,7 +5,7 @@ from flask_restful import Resource
 from sqlalchemy import desc
 
 from adp_rest_api.models import db, AdpDetectedResults
-from adp_rest_api.resources.detected_results.schemas.detected_results import DetectedResultsSchema, PaginationSchema
+from adp_rest_api.resources.detected_results.schemas.detected_results import DetectedResultsSchema, DetectedResultsPaginationSchema
 
 
 class DetectedResults(Resource):
@@ -46,4 +46,4 @@ class DetectedResults(Resource):
                 baked_query = baked_query.filter(*query_filters).order_by(AdpDetectedResults.date_time_utc)
 
         detection_results = baked_query.paginate()
-        return jsonify(PaginationSchema().dump(detection_results))
+        return jsonify(DetectedResultsPaginationSchema().dump(detection_results))

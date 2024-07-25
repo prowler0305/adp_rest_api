@@ -1,0 +1,15 @@
+###
+# Get request for Anamoly Detection Results that produces a 400 due to missing required parameters
+GET {{host}}/results
+Accept: application/json
+
+###
+# Get request for Anamoly Detection Results with default sorting
+GET {{host}}/results?detection_id=1940&start_time=2024-06-18%2013:00:00&end_time=2024-06-18%2023:55:00&detection_group=Salina&per_page=100
+Accept: application/json
+
+###
+# Get request for Anamoly Detection Results with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=1940&start_time=2024-06-18%2013:00:00&end_time=2024-06-18%2023:55:00&detection_group=Salina&per_page=100&sort_descending=True
+Accept: application/json
