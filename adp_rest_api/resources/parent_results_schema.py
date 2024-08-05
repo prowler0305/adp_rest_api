@@ -1,6 +1,7 @@
 from marshmallow import Schema, fields
 
-from adp_rest_api.resources.base_schemas import ResponseJSON, CommonRequestParamsSchema
+from adp_rest_api.resources.base_schemas import CommonRequestParamsSchema
+from adp_rest_api.app_helpers.custom_fields import ResponseJSON
 
 
 class ResultsBaseSchema(CommonRequestParamsSchema, Schema):
