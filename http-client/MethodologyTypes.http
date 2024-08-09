@@ -1,0 +1,19 @@
+###
+# Get request for getting all Methodology Types with no filters.
+GET {{host}}/methodologies
+Accept: application/json
+
+###
+# Get request for getting a single Methodology Type by the primary key (methodology_id)
+GET {{host}}/methodology?methodology_id=4
+Accept: application/json
+
+###
+# Get request for Methodology Types that produces a 400 due to a methodology_id that doesn't exist.
+GET {{host}}/methodologies?methodology_id=999
+Accept: application/json
+
+###
+# Get request for Single Methodology Type that produces a 400 due to missing required parameter methodology_id.
+GET {{host}}/methodology
+Accept: application/json

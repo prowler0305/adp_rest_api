@@ -1,0 +1,14 @@
+###
+# Get request for Detection Definition that produces a 400 due to missing required parameter(s)
+GET {{host}}/detection
+Accept: application/json
+
+###
+# Get request for a single Detection Definition using a primary key asking for verbose output.
+GET {{host}}/detection?detection_id=2&verbose=True
+Accept: application/json
+
+###
+# Get request for a single Detection Definition using a primary key with just the definition output.
+GET {{host}}/detection?detection_id=2
+Accept: application/json
