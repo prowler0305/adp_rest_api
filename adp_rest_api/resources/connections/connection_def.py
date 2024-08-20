@@ -1,7 +1,7 @@
 from flask_restful import Resource
-from flask import current_app as adp_api, Response
+from flask import current_app as adp_api, Response, request
 
-from adp_rest_api.resources.connections.schemas.connection_definitions import ConnectionDefinitionSchema
+# from adp_rest_api.resources.connections.schemas.connection_definitions import ConnectionDefinitionSchema
 
 
 class ConnDef(Resource):
@@ -19,7 +19,7 @@ class ConnDef(Resource):
         :return: namedtuple with fields expected by the `decorators`: @conditional_marshal
         """
         schema = ConnectionDefinitionSchema()
-        request_params_results = ApiUtils.request_schemas_load([ConnectionDefinitionRequestQueryParamsSchema()])
+        request_params = schema.load(data=request.args)
         resp_tuple = namedtuple("ConnectionDefinitions", field_names=["data", "request_params", "envelope_name"])
         """Set all body parameters as instance attributes of this class."""
         for k, v in request_params_results.get("query").items():
@@ -30,7 +30,6 @@ class ConnDef(Resource):
                               envelope_name="connection_definitions")
         else:
             raise EntryNotFoundError
-
 
     def post(self) -> Response:
         """
