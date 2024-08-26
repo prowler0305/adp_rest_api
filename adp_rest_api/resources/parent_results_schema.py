@@ -20,6 +20,8 @@ class ResultsBaseSchema(CommonRequestParamsSchema, Schema):
     expected_value = fields.Number(dump_only=True)
     lower_baseline = fields.Number(dump_only=True)
     upper_baseline = fields.Number(dump_only=True)
+    lower_threshold = fields.Number(dump_only=True)
+    upper_threshold = fields.Number(dump_only=True)
     period_group_count = fields.Number(dump_only=True)
     days_in_baseline = fields.Integer(dump_only=True)
     meta_data = ResponseJSON(dump_only=True)

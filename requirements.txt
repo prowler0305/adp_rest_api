@@ -4,7 +4,6 @@
 #
 #    pip-compile requirements.in
 #
---index-url https://aspea002:cmVmdGtuOjAxOjE3NTE0ODUyOTM6SVRuUFFOUE5PbkRMZ0Jhamt3U0o4OGU0S3RB@artifactory.uscc.com/artifactory/api/pypi/eng-python-dev/simple
 --trusted-host artifactory.uscc.com
 
 alembic==1.5.8
