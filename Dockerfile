@@ -8,6 +8,7 @@ ADD . /app
 RUN yum install gcc glibc-devel gcc-c++ openssl cyrus-sasl-devel krb5-libs krb5-workstation librdkafka-devel krb5-devel -y \
     && yum clean all
 RUN pip install --upgrade pip
+RUN pip config list
 RUN pip install --no-cache-dir -r requirements.txt
 RUN chmod +x /app/start_adp_api.sh
 EXPOSE 8080
