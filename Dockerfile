@@ -5,6 +5,7 @@ ARG EXEDIR=SA768-kpi-rest-api
 
 WORKDIR /app
 ADD . /app
+RUN sleep 300
 RUN yum install gcc glibc-devel gcc-c++ openssl cyrus-sasl-devel krb5-libs krb5-workstation librdkafka-devel krb5-devel -y \
     && yum clean all
 RUN pip install --upgrade pip
