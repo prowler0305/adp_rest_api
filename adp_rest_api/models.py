@@ -7,10 +7,11 @@ from sqlalchemy.dialects import oracle, postgresql
 from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.sql.ddl import CreateTable
+from sqlalchemy import Sequence
 
 db = SQLAlchemy()
 
-DIALECT = 'Postgresql' # use Oracle or Postgresql case sensitive strings.
+DIALECT = 'Oracle'  # use Oracle or Postgresql case sensitive strings.
 
 
 @compiles(CreateTable, "oracle")
@@ -24,11 +25,8 @@ def _add_suffixes(element, compiler, **kw):
 
 class ConnectionDefinition(db.Model):
     __table_name__ = 'connection_definition'
-    if DIALECT == 'oracle':
-        conn_id = db.Column(db.BigInteger, server_default=db.text('conn_def_pk_seq.nextval'), primary_key=True,
-                        comment='Automatically Generated Key')
-    else:
-        conn_id = db.Column(db.BigInteger, primary_key=True, comment='Automatically Generated Key')
+    conn_id = db.Column(db.BigInteger, Sequence('conn_id_pk_seq', start=1, increment=5), primary_key=True,
+                            comment='Automatically Generated Key')
     connection_name = db.Column(db.String(256), nullable=False, comment='Connection Definition Name')
     conn_type_id = db.Column(db.BigInteger, db.ForeignKey("connection_type.conn_type_id"), nullable=False,
                              comment="Connection Type ID Key")
@@ -63,17 +61,18 @@ class ConnectionDefinition(db.Model):
                                  comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
     update_by_email_addr = db.Column(db.String(4000),
                                      comment='Email address to contact regarding this definition use comma to separate addresses')
-    adp_def = db.relationship("AdpDetectionDefinition", backref="connection_def", lazy=True)
+    adp_def = db.relationship("DetectionDefinition", backref="connection_def", lazy=True)
     __table_args__ = (db.CheckConstraint("CONN_SETTINGS_JSON IS JSON", name="conn_settings_is_json"),
                       db.CheckConstraint("CONNECTION_PARAMETERS_JSON IS JSON", name="connection_parameters_is_json"),
                       db.PrimaryKeyConstraint(name="connection_definition_idx_pk"),)
 
-    def __init__(self, connection_name, conn_type_id, conn_status, owner_email_addr, runerr_alert_email_addr,
+    def __init__(self, conn_id, connection_name, conn_type_id, conn_status, owner_email_addr, runerr_alert_email_addr,
                  update_by_email_addr, rec_create_date, host=None, port=None, service=None, schema=None, realm=None,
                  fqdn=None, principal=None, keytab_env=None, keytab_path_env=None, user_env=None, pass_env=None,
                  topiclist=None, connection_parameters_json=None, connection_notes=None,
                  conn_settings_json=None, last_update_date=datetime.utcnow(),
                  supported_by_email_addr=None):
+        self.conn_id = conn_id
         self.update_by_email_addr = update_by_email_addr
         self.connection_name = connection_name,
         self.conn_type_id = conn_type_id,
@@ -113,7 +112,7 @@ class ConnectionDefinition(db.Model):
 
 class ConnectionType(db.Model):
     __table_name__ = 'connection_type'
-    conn_type_id = db.Column(db.BigInteger, server_default=db.text('conn_type_pk_seq.nextval'), primary_key=True,
+    conn_type_id = db.Column(db.BigInteger, Sequence(name='conn_type_pk_seq', start=1, increment=5), primary_key=True,
                              comment='Automatically generated key')
     conn_type_name = db.Column(db.String(256), nullable=False, comment='Connection type name')
     conn_type_status = db.Column(db.String(30), comment='Connection type status one of Defined, Approved, Suspended')
@@ -141,10 +140,11 @@ class ConnectionType(db.Model):
     __table_args__ = (db.CheckConstraint("CONN_TYPE_PARAMETERS_JSON IS JSON", name="conn_type_parameters_is_json"),
                       db.PrimaryKeyConstraint(name="connection_type_idx_pk"),)
 
-    def __init__(self, conn_type_name, conn_type_status, owner_email_addr, rec_create_date, pipeline_uri_template,
+    def __init__(self, conn_type_id, conn_type_name, conn_type_status, owner_email_addr, rec_create_date, pipeline_uri_template,
                  driver=None, url_template=None, conn_variable_list=None, conn_type_parameters_json=None,
                  supported_by_email_addr=None, update_by_email_addr=None,
                  conn_type_notes=None, last_update_date=datetime.utcnow()):
+        self.conn_type_id = conn_type_id
         self.last_update_date = last_update_date
         self.conn_type_notes = conn_type_notes
         self.conn_type_parameters_json = conn_type_parameters_json if conn_type_parameters_json is not None else dict()
@@ -169,7 +169,7 @@ class ConnectionType(db.Model):
 
     def __repr__(self):
         return self.__str__()
-    
+
 
 class AdpStatus(db.Model):
     __table_name__ = 'adp_status'
@@ -187,7 +187,7 @@ class AdpStatus(db.Model):
     rec_create_date = db.Column(db.DateTime(), comment='Should be set to timestamp record is created and NEVER changed')
     last_update_date = db.Column(db.DateTime(),
                                  comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
-    adp_definition = db.relationship("AdpDetectionDefinition", backref="adp_status_detail", lazy=True)
+    adp_definition = db.relationship("DetectionDefinition", backref="adp_status_detail", lazy=True)
     __table_args__ = (db.CheckConstraint("SCHEDULING_PARAMETERS_JSON IS JSON", name="scheduling_parameters_is_json"),
                       db.CheckConstraint("STATUS_PARAMETERS_JSON IS JSON", name="status_parameters_is_json"),
                       db.CheckConstraint("ROLES_JSON IS JSON", name="roles_is_json"),
@@ -227,7 +227,7 @@ class AdpStatus(db.Model):
 
 class PartitionPolicy(db.Model):
     __table_name__ = 'partition_policy'
-    partition_policy_id = db.Column(db.BigInteger, server_default=db.text('part_policy_pk_seq.nextval'),
+    partition_policy_id = db.Column(db.BigInteger, Sequence(name='part_policy_pk_seq', start=1, increment=5),
                                     primary_key=True, comment='Automatically Generated Key')
     schema_name = db.Column(db.String(30), nullable=False, comment='Schema of table needing retention enforcement')
     table_name = db.Column(db.String(30), nullable=False, comment='Table needing retention enforcement')
@@ -267,12 +267,13 @@ class PartitionPolicy(db.Model):
     __table_args__ = (db.CheckConstraint("POLICY_PARAMETERS_JSON IS JSON", name="policy_parameters_is_json"),
                       db.PrimaryKeyConstraint(name="partition_policy_idx_pk"),)
 
-    def __init__(self, schema_name, table_name, partition_column_name, partition_name_template, extension_unit,
+    def __init__(self, partition_policy_id, schema_name, table_name, partition_column_name, partition_name_template, extension_unit,
                  extension_size, extension_quantity, retention_unit, retention_quantity, partition_name=None,
                  partition_date_format=None, subpartition_column_name=None, subpartition_name_template=None,
                  subpartition_date_format=None, last_update_date=datetime.utcnow(), update_by_email_addr=None,
                  partition_strategy=None, subpartition_strategy=None, partition_db_date_trunc_format=None,
                  subpartition_db_date_trunc_format=None, rec_create_date=None, policy_parameters_json=None):
+        self.partition_policy_id = partition_policy_id
         self.schema_name = schema_name
         self.table_name = table_name
         self.partition_name = partition_name
@@ -311,35 +312,41 @@ class PartitionPolicy(db.Model):
         return self.__str__()
 
 
-class AdpDetectionDefinition(db.Model):
-    __table_name__ = 'adp_detection_definition'
-    detection_id = db.Column(db.BigInteger, server_default=db.text('adp_def_pk_seq.nextval'), primary_key=True,
+class DetectionDefinition(db.Model):
+    __table_name__ = 'detection_definition'
+    detection_id = db.Column(db.BigInteger, Sequence(name='detection_def_pk_seq', start=1, increment=1), primary_key=True,
                              comment='Automatically Generated Key')
     detection_name = db.Column(db.String(256), nullable=False, comment='Adp Definition Name')
     adp_status = db.Column(db.String(30), db.ForeignKey(AdpStatus.adp_status), nullable=False,
                            comment='Adp definition status - Connection definition status - limited to items configured in adp_status table')
     baseline_parameters_json = db.Column(db.CLOB(),
-                                             comment='JSON Parseable parameter structure for baseline - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
+                                         comment='JSON Parseable parameter structure for baseline - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
     baseline_time_agg_json = db.Column(db.CLOB(),
-                                           comment='JSON Parseable parameter structure for baseline time agg details - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
+                                       comment='JSON Parseable parameter structure for baseline time agg details - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
     realtime_parameters_json = db.Column(db.CLOB(),
-                                             comment='JSON Parseable parameter structure for realtime  - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
+                                         comment='JSON Parseable parameter structure for realtime  - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
     realtime_time_agg_json = db.Column(db.CLOB(),
-                                           comment='JSON Parseable parameter structure fro realtime time agg details - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
-    adp_unit_label = db.Column(db.String(64), comment='Unit of Measure associated with the adp')
-    adp_default_methodology_id = db.Column(db.BigInteger, db.ForeignKey("adpmethodologytype.methodology_id"), nullable=True,
-                                   comment='Foreign Key to ADP build methodology/template')  # used as default if a specific methodology id is not specified by the baseline/realtime timeagg specific level.  Baseline/Realtime time_agg_json can have a base level key that would be the default for all time_aggs unless specified in the time_agg.
-    default_conn_id = db.Column(db.Integer, db.ForeignKey(ConnectionDefinition.conn_id),
-                        comment='Numeric value for the connection to use') # this follows the same paradigm as methodology id in that a conn_id can be specified at the base time_agg_json, or in the specific time_agg detail keys.  This will impact marshmallow validation code for posts/puts of detection definitions!
+                                       comment='JSON Parseable parameter structure fro realtime time agg details - Look at yaml for the detection_methodology for expected values')  # INFO: use for existence query
+    unit_label = db.Column(db.String(64), comment='Unit of Measure associated with the adp')
+    detection_notes = db.Column(db.CLOB(), comment='Use to provide documentation for this definition')
+    baseline_methodology_id = db.Column(db.BigInteger, db.ForeignKey("BaselineMethodologyType.baseline_methodology_id"),
+                                        nullable=True,
+                                        comment='Foreign Key to Baseline Methodology Type table')  # used as default if a specific methodology id is not specified by the baseline/realtime timeagg specific level.
+    baseline_conn_id = db.Column(db.Integer, db.ForeignKey(ConnectionDefinition.conn_id),
+                                 comment='Numeric value for the connection to use')  # this follows the same paradigm as methodology id in that a conn_id can be specified at the base time_agg_json, or in the specific time_agg detail keys.  This will impact marshmallow validation code for posts/puts of detection definitions!
+    realtime_methodology_id = db.Column(db.BigInteger, db.ForeignKey("RealtimeMethodologyType.realtime_methodology_id"),
+                                        nullable=True,
+                                        comment='Foreign Key to Baseline Methodology Type table')  # used as default if a specific methodology id is not specified by the baseline/realtime timeagg specific level.  
+    realtime_conn_id = db.Column(db.Integer, db.ForeignKey(ConnectionDefinition.conn_id),
+                                 comment='Numeric value for the connection to use')  # this follows the same paradigm as methodology id in that a conn_id can be specified at the base time_agg_json, or in the specific time_agg detail keys.  This will impact marshmallow validation code for posts/puts of detection definitions!
+    conn_settings_json = db.Column(db.CLOB(),
+                                   comment='Use to provide adp level override of connection type or connection parameters that may be required to properly retrieve the specific adp ')
     owner_email_addr = db.Column(db.String(4000),
                                  comment='Email address to contact regarding this definition use comma to separate addresses')
     supported_by_email_addr = db.Column(db.String(4000),
                                         comment='Email address to contact regarding this definition use comma to separate addresses')
     runerr_alert_email_addr = db.Column(db.String(4000),
                                         comment='Email Address/List to ccntact for runtime errors with this adp, use comma to separate addresses')
-    detection_notes = db.Column(db.CLOB(), comment='Use to provide documentation for this definition')
-    adp_conn_settings_json = db.Column(db.CLOB(),
-                                       comment='Use to provide adp level override of connection type or connection parameters that may be required to properly retrieve the specific adp ')
     update_by_email_addr = db.Column(db.String(4000),
                                      comment='Email address to contact regarding this definition use comma to separate addresses')
     rec_create_date = db.Column(db.DateTime(), comment='Should be set to timestamp record is created and NEVER changed')
@@ -350,33 +357,37 @@ class AdpDetectionDefinition(db.Model):
         db.CheckConstraint("BASELINE_TIME_AGG_JSON IS JSON", name="baseline_time_agg_is_json"),
         db.CheckConstraint("REALTIME_PARAMETERS_JSON IS JSON", name="realtime_parameters_is_json"),
         db.CheckConstraint("REALTIME_TIME_AGG_JSON IS JSON", name="realtime_time_agg_is_json"),
-        db.CheckConstraint("ADP_CONN_SETTINGS_JSON IS JSON", name="adp_conn_settings_is_json"),
-        db.PrimaryKeyConstraint(name="adp_detection_definition_idx_pk"))
+        db.CheckConstraint("DEFAULT_CONN_SETTINGS_JSON IS JSON", name="default_conn_settings_is_json"),
+        db.PrimaryKeyConstraint(name="detection_definition_idx_pk"))
 
-    def __init__(self, detection_id, adp_default_methodology_id, detection_name, adp_status, default_conn_id, owner_email_addr,
-                 rec_create_date,
-                 baseline_parameters_json=None, baseline_time_agg_json=None, realtime_parameters_json=None,
-                 realtime_time_agg_json=None, adp_unit_label=None, supported_by_email_addr=None,
-                 runerr_alert_email_addr=None, adp_notes=None, adp_conn_settings_json=None,
+    def __init__(self, detection_id, detection_name, adp_status, owner_email_addr,
+                 rec_create_date=datetime.utcnow(), baseline_conn_id=None, baseline_methodology_id=None,
+                 conn_settings_json=None, baseline_parameters_json=None, baseline_time_agg_json=None,
+                 realtime_parameters_json=None, realtime_time_agg_json=None, realtime_methodology_id=None,
+                 realtime_conn_id=None, unit_label=None, detection_notes=None,
+                 supported_by_email_addr=None,
+                 runerr_alert_email_addr=None,
                  last_update_date=datetime.utcnow(), update_by_email_addr=None):
         self.detection_id = detection_id
         self.update_by_email_addr = update_by_email_addr
         self.last_update_date = last_update_date
         self.rec_create_date = rec_create_date
-        self.adp_conn_settings_json = adp_conn_settings_json if adp_conn_settings_json is not None else dict()
-        self.adp_notes = adp_notes
+        self.detection_notes = detection_notes
+        self.baseline_methodology_id = baseline_methodology_id
+        self.baseline_conn_id = baseline_conn_id
+        self.conn_settings_json = conn_settings_json
+        self.realtime_methodology_id = realtime_methodology_id
+        self.realtime_conn_id = realtime_conn_id
         self.runerr_alert_email_addr = runerr_alert_email_addr
         self.supported_by_email_addr = supported_by_email_addr
-        self.adp_unit_label = adp_unit_label
+        self.unit_label = unit_label
         self.baseline_parameters_json = baseline_parameters_json if baseline_parameters_json is not None else dict()
         self.baseline_time_agg_json = baseline_time_agg_json if baseline_time_agg_json is not None else dict()
         self.realtime_parameters_json = realtime_parameters_json if realtime_parameters_json is not None else dict()
         self.realtime_time_agg_json = realtime_time_agg_json if realtime_time_agg_json is not None else dict()
         self.owner_email_addr = owner_email_addr
-        self.default_conn_id = default_conn_id
         self.adp_status = adp_status
         self.detection_name = detection_name
-        self.adp_default_methodology_id = adp_default_methodology_id
 
     def __str__(self):
         object_str = f"{self.__class__.__name__}("
@@ -390,21 +401,18 @@ class AdpDetectionDefinition(db.Model):
         return self.__str__()
 
 
-class AdpMethodologyType(db.Model):
-    __table_name__ = 'adp_methodology_type'
-    methodology_id = db.Column(db.BigInteger, server_default=db.text('adp_meth_pk_seq.nextval'), primary_key=True)
+class BaselineMethodologyType(db.Model):
+    __table_name__ = 'baseline_methodology_type'
+    baseline_methodology_id = db.Column(db.BigInteger, Sequence(name='base_meth_pk_seq', start=10, increment=10),
+                                        primary_key=True, comment="Autogenerated primary key")
     methodology_name = db.Column(db.String(150), nullable=False, unique=True,
                                  comment="Descriptive name of the Methodology must be unique")  # INFO: use for existence query
     methodology_status = db.Column(db.String(30), nullable=False,
-                                   comment="Should be limited to one of Active, Approved, Test, Suspended, Curated, Curated SMA")
-    methodology_baseline_template = db.Column(db.CLOB(),
-                                                    comment='The query template.  Final output of the query template MUST match expected fieldnames and structure for persisting results to adp_results')
-    methodology_baseline_json = db.Column(db.String(4000), nullable=False,
-                                          comment='Field for persisting methodology specific key:values that would be applied to all executions of the methodology')
-    methodology_realtime_template = db.Column(db.CLOB(),
-                                                    comment='The query template.  Final output of the query template MUST match expected fieldnames and structure for persisting results to adp_results')
-    methodology_realtime_json = db.Column(db.String(4000), nullable=False,
-                                          comment='Field for persisting methodology specific key:values that would be applied to all executions of the methodology')
+                                   comment="Should be limited to one of Active, Inactive, Decommission")
+    methodology_template = db.Column(db.CLOB(),
+                                     comment='The query template.  Final output of the query template MUST match expected fieldnames and structure for persisting results to adp_results')
+    methodology_json = db.Column(db.String(4000), nullable=False,
+                                 comment='Field for persisting methodology specific key:values that would be applied to all executions of the methodology')
     owner_email_addr = db.Column(db.String(4000),
                                  comment='Email address to contact regarding the ownership of this methodology, us comma to separate addresses')
     supported_by_email_addr = db.Column(db.String(4000),
@@ -415,25 +423,76 @@ class AdpMethodologyType(db.Model):
     rec_create_date = db.Column(db.DateTime(), comment='Should be set to timestamp record is created and NEVER changed')
     last_update_date = db.Column(db.DateTime(),
                                  comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
-    adp_definition = db.relationship(AdpDetectionDefinition, backref="methodology_type_detail", lazy=True)
-    __table_args__ = (db.CheckConstraint("METHODOLOGY_REAlTIME_JSON IS JSON", name="methodology_realtime_is_json"),
-                      db.CheckConstraint("METHODOLOGY_BASELINE_JSON IS JSON", name="methodology_baseline_is_json"),
-                      db.PrimaryKeyConstraint(name="methodology_idx_pk"),)
+    adp_definition = db.relationship(DetectionDefinition, backref="baseline_methodology_type_detail", lazy=True)
+    __table_args__ = (db.CheckConstraint("METHODOLOGY_JSON IS JSON", name="methodology_baseline_is_json"),
+                      db.PrimaryKeyConstraint(name="baseline_methodology_idx_pk"),)
 
-    def __init__(self, methodology_name, methodology_status, owner_email_addr,
-                 rec_create_date, supported_by_email_addr=None, methodology_baseline_template=None,
-                 methodology_baseline_json=None, methodology_realtime_template=None, methodology_realtime_json=None,
-                 methodology_notes=None, last_update_date=datetime.utcnow(),
+    def __init__(self, baseline_methodology_id, methodology_name, methodology_status, owner_email_addr,
+                 rec_create_date, supported_by_email_addr=None, methodology_template=None,
+                 methodology_json=None, methodology_notes=None, last_update_date=datetime.utcnow(),
                  update_by_email_addr=None):
+        self.baseline_methodology_id = baseline_methodology_id
         self.methodology_name = methodology_name
         self.methodology_status = methodology_status
-        self.methodology_baseline_template = methodology_baseline_template
-        self.methodology_realtime_template = methodology_realtime_template
+        self.methodology_template = methodology_template
         self.owner_email_addr = owner_email_addr
         self.rec_create_date = rec_create_date
         self.supported_by_email_addr = supported_by_email_addr
-        self.methodology_realtime_json = methodology_realtime_json if methodology_realtime_json is not None else dict()
-        self.methodology_baseline_json = methodology_baseline_json if methodology_baseline_json is not None else dict()
+        self.methodology_json = methodology_json if methodology_json is not None else dict()
+        self.methodology_notes = methodology_notes
+        self.last_update_date = last_update_date
+        self.update_by_email_addr = update_by_email_addr
+
+    def __str__(self):
+        object_str = f"{self.__class__.__name__}("
+        list_o_attrs = list()
+        for k, v in self.__dict__.items():
+            if not k.startswith("_"):
+                list_o_attrs.append(f"{k}={v}")
+        return f"{object_str}{', '.join(list_o_attrs)})"
+
+    def __repr__(self):
+        return self.__str__()
+
+
+class RealtimeMethodologyType(db.Model):
+    __table_name__ = 'realtime_methodology_type'
+    realtime_methodology_id = db.Column(db.BigInteger, Sequence(name='realtime_meth_pk_seq', start=1000, increment=10),
+                                        primary_key=True)
+    methodology_name = db.Column(db.String(150), nullable=False, unique=True,
+                                 comment="Descriptive name of the Methodology must be unique")  # INFO: use for existence query
+    methodology_status = db.Column(db.String(30), nullable=False,
+                                   comment="Should be limited to one of Active, Inactive, Decommission")
+    methodology_template = db.Column(db.CLOB(),
+                                     comment='The query template.  Final output of the query template MUST match expected fieldnames and structure for persisting results to adp_results')
+    methodology_json = db.Column(db.String(4000), nullable=False,
+                                 comment='Field for persisting methodology specific key:values that would be applied to all executions of the methodology')
+    owner_email_addr = db.Column(db.String(4000),
+                                 comment='Email address to contact regarding the ownership of this methodology, us comma to separate addresses')
+    supported_by_email_addr = db.Column(db.String(4000),
+                                        comment='Email address to contact regarding this definition use comma to separate addresses')
+    update_by_email_addr = db.Column(db.String(4000),
+                                     comment='Email address to contact regarding this definition use comma to separate addresses')
+    methodology_notes = db.Column(db.CLOB(), comment='Field for any notes/comments/helpful information/hints etc.')
+    rec_create_date = db.Column(db.DateTime(), comment='Should be set to timestamp record is created and NEVER changed')
+    last_update_date = db.Column(db.DateTime(),
+                                 comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
+    adp_definition = db.relationship(DetectionDefinition, backref="realtime_methodology_type_detail", lazy=True)
+    __table_args__ = (db.CheckConstraint("METHODOLOGY_JSON IS JSON", name="methodology_realtime_is_json"),
+                      db.PrimaryKeyConstraint(name="realtime_methodology_idx_pk"),)
+
+    def __init__(self, realtime_methodology_id, methodology_name, methodology_status, owner_email_addr,
+                 rec_create_date, supported_by_email_addr=None, methodology_template=None,
+                 methodology_json=None, methodology_notes=None, last_update_date=datetime.utcnow(),
+                 update_by_email_addr=None):
+        self.realtime_methodology_id = realtime_methodology_id
+        self.methodology_name = methodology_name
+        self.methodology_status = methodology_status
+        self.methodology_template = methodology_template
+        self.owner_email_addr = owner_email_addr
+        self.rec_create_date = rec_create_date
+        self.supported_by_email_addr = supported_by_email_addr
+        self.methodology_json = methodology_json if methodology_json is not None else dict()
         self.methodology_notes = methodology_notes
         self.last_update_date = last_update_date
         self.update_by_email_addr = update_by_email_addr
@@ -455,13 +514,36 @@ class AdpMeasurements(db.Model):
     When backend database system is Oracle, the :param: info with the dictionary content needs to be manually added to the generated :func: create_table() as a
     kwarg, exactly as shown below:
 
-    info={'oracle_partition': '''PARTITION BY RANGE ("REC_CREATE_DATE") (PARTITION P_ADP_MEASUREMENTS_20240201 VALUES LESS THAN (TO_DATE('2024-02-01 00:00:00','YYYY-MM-DD HH24:MI:SS')))'''}
+    info={'oracle_partition': '''
+                                PARTITION BY LIST ("TIME_AGGREGATION")
+                                SUBPARTITION BY RANGE ("REC_CREATE_DATE")
+                                 (PARTITION P_MEASUREMENTS_1M VALUES ('1M', '1m')
+                                  ( SUBPARTITION P_MEASUREMENTS_1M_20230101 VALUES LESS THAN (TO_DATE('2023-01-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_5M VALUES ('5M', '5m')
+                                  ( SUBPARTITION P_MEASUREMENTS_5M_20230101 VALUES LESS THAN (TO_DATE('2023-01-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_DY VALUES ('DY', 'dy')
+                                  ( SUBPARTITION P_MEASUREMENTS_DY_20230101 VALUES LESS THAN (TO_DATE('2023-01-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_HR VALUES ('HR', 'hr')
+                                  ( SUBPARTITION P_MEASUREMENTS_HR_20230101 VALUES LESS THAN (TO_DATE('2023-01-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_IW VALUES ('IW', 'iw')
+                                  ( SUBPARTITION P_MEASUREMENTS_IW_20221201 VALUES LESS THAN (TO_DATE('2022-12-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_MO VALUES ('MO', 'mo')
+                                  ( SUBPARTITION P_MEASUREMENTS_MO_20221201 VALUES LESS THAN (TO_DATE('2022-12-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_QH VALUES ('QH', 'qh')
+                                  ( SUBPARTITION P_MEASUREMENTS_QH_20230101 VALUES LESS THAN (TO_DATE('2023-01-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_WK VALUES ('WK', 'wk')
+                                  ( SUBPARTITION P_MEASUREMENTS_WK_20231201 VALUES LESS THAN (TO_DATE('2023-12-01 00:00:00','YYYY-MM-DD HH24:MI:SS'))),
+                                 PARTITION P_MEASUREMENTS_YR VALUES ('YR', 'yr')
+                                  ( SUBPARTITION P_MEASUREMENTS_YR_20220101 VALUES LESS THAN (TO_DATE('2022-01-01 00:00:00','YYYY-MM-DD HH24:MI:SS')))
+                                   )'''
+          }
     """
     __table_name__ = 'adp_measurements'
-    detection_id = db.Column(db.BigInteger, db.ForeignKey(AdpDetectionDefinition.detection_id), primary_key=True,
+    detection_id = db.Column(db.BigInteger, db.ForeignKey(DetectionDefinition.detection_id), primary_key=True,
                              nullable=False,
                              comment='Foreign Key tied to adp_definitions')
     time_aggregation = db.Column(db.String(2), primary_key=True, nullable=False, comment='Measurement Time Agg')
+    run_type = db.Column(db.String(20), primary_key=True, Nullable=False, comment='RunType - valid choices are Baseline,Realtime,Disposition')
     instance_id = db.Column(db.String(15), primary_key=True, nullable=False, comment='Instance ID from microservice')
     measurement_name = db.Column(db.String(256), primary_key=True, nullable=False, comment='Name of the measurement')
     measurement_time = db.Column(db.DateTime(), nullable=False, comment='Timestamp measurement was generated')
@@ -471,7 +553,8 @@ class AdpMeasurements(db.Model):
         measurement_value = db.Column(postgresql.NUMERIC, nullable=False, comment='Value for measurement')
     measurement_type = db.Column(db.String(256), primary_key=True, nullable=False,
                                  comment='Type string for the measurement - e.g. duration/recordcount')
-    measurement_json = db.Column(db.String(4000),comment='Extra field to persist jsonified information related to the measurement if needed/desired')
+    measurement_json = db.Column(db.String(4000),
+                                 comment='Extra field to persist jsonified information related to the measurement if needed/desired')
     last_run_utc = db.Column(db.DateTime(), comment='Date/Time used for the processing of this instance')
     rec_create_date = db.Column(db.DateTime(), comment='Record Create Date')
     __table_args__ = (db.PrimaryKeyConstraint(name="adp_measurements_idx_pk"),
@@ -536,12 +619,13 @@ class AdpBaselineResults(db.Model):
           }
     """
     __table_name__ = 'adp_baseline_results'
-    detection_id = db.Column(db.BigInteger, db.ForeignKey(AdpDetectionDefinition.detection_id), primary_key=True,
-                             nullable=False)
     time_aggregation = db.Column(db.String(2), primary_key=True, nullable=False, comment=' Time Aggregation ID')
+    date_time_utc = db.Column(db.DateTime(), primary_key=True, nullable=False, comment='Date/Time UTC')
+    detection_id = db.Column(db.BigInteger, db.ForeignKey(DetectionDefinition.detection_id), primary_key=True,
+                             nullable=False)
     detection_group = db.Column(db.String(256), primary_key=True, nullable=False,
                                 comment=' Detection Group Instance Name')
-    date_time_utc = db.Column(db.DateTime(), primary_key=True, nullable=False, comment='Date/Time UTC')
+    uscc_ci_name = db.Column(db.String(256), nullable=True, comment='Name of the USCC CI instance')
     detection_period_group = db.column(db.String(6),
                                        comment='Group represents the number of seconds since midnight of the date_time_utc')
     date_time = db.Column(db.DateTime(), nullable=False, comment='Place holder for Local Date/Time but may be UTC')
@@ -550,33 +634,34 @@ class AdpBaselineResults(db.Model):
                                            comment='Represents the average of the daily values for history window days in baseline days that reflect the number of records used to generate the expected value for this detection_group/detection_period_group')
     if DIALECT == 'oracle':
         expected_value = db.Column(oracle.NUMBER(),
-                               comment='An approximate populated in the baseline process to indicate about what the value is expected to be')
+                                   comment='An approximate populated in the baseline process to indicate about what the value is expected to be')
         lower_baseline = db.Column(oracle.NUMBER(),
-                               comment='Lower boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
+                                   comment='Lower boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
         upper_baseline = db.Column(oracle.NUMBER(),
-                               comment='Upper boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
+                                   comment='Upper boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
         period_group_count = db.Column(oracle.NUMBER(), nullable=False,
-                                   comment='Describes the daily periodicity of the underlying source Table expected values should reflect then number of time_aggregation intervals per day')
+                                       comment='Describes the daily periodicity of the underlying source Table expected values should reflect then number of time_aggregation intervals per day')
     else:
         expected_value = db.Column(db.NUMERIC,
                                    comment='An approximate populated in the baseline process to indicate about what the value is expected to be')
         lower_baseline = db.Column(db.NUMERIC,
-                               comment='Lower boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
+                                   comment='Lower boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
         upper_baseline = db.Column(db.NUMERIC,
-                               comment='Upper boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
+                                   comment='Upper boundary generated by the baseline process will be used by realtime module as part of the calculation for the final_anomaly value')
         period_group_count = db.Column(db.NUMERIC, nullable=False,
-                                   comment='Describes the daily periodicity of the underlying source Table expected values should reflect then number of time_aggregation intervals per day')
+                                       comment='Describes the daily periodicity of the underlying source Table expected values should reflect then number of time_aggregation intervals per day')
     days_in_baseline = db.Column(db.BigInteger(), nullable=False, comment='Number of days in the baseline process')
-    meta_data = db.Column(db.String(4000), comment='Meta data associated with the detection')
+    meta_data_json = db.Column(db.String(4000), comment='Meta data associated with the detection')
     baseline_transition_date = db.Column(db.DateTime(), nullable=False,
                                          comment='Value used as the last timestamp in the baseline window when retrieving the metric value, should be one time_aggregation interval less than the first date_time_utc for the baseline run')
-    uscc_ci_name = db.Column(db.String(256), nullable=False, comment='Name of the USCC CI instance')
     rec_create_date = db.Column(db.DateTime(), nullable=False, comment='Record Create Date')
     last_update_date = db.Column(db.DateTime(), nullable=False, comment='Date of last update')
+    __table_args__ = (db.PrimaryKeyConstraint(name="adp_baseline_results_idx_pk"),
+                      db.CheckConstraint("META_DATA_JSON IS JSON", name="br_meta_data_json_is_json"),)
 
     def __init__(self, detection_id, time_aggregation, detection_group, date_time_utc, detection_period_group,
                  date_time, detection_name, expected_observation_count, expected_value, lower_baseline, upper_baseline,
-                 period_group_count, days_in_baseline, meta_data, baseline_transition_date, uscc_ci_name,
+                 period_group_count, days_in_baseline,  baseline_transition_date, meta_data_json={}, uscc_ci_name=None,
                  rec_create_date=datetime.utcnow(), last_update_date=datetime.utcnow()):
         self.detection_id = detection_id
         self.time_aggregation = time_aggregation
@@ -591,7 +676,7 @@ class AdpBaselineResults(db.Model):
         self.upper_baseline = upper_baseline
         self.period_group_count = period_group_count
         self.days_in_baseline = days_in_baseline
-        self.meta_data = meta_data if meta_data is not None else dict()
+        self.meta_data_json = meta_data_json if meta_data_json is not None else dict()
         self.baseline_transition_date = baseline_transition_date
         self.uscc_ci_name = uscc_ci_name
         self.rec_create_date = rec_create_date
@@ -607,7 +692,6 @@ class AdpBaselineResults(db.Model):
 
     def __repr__(self):
         return self.__str__()
-
 
 
 class AdpDetectedResults(db.Model):
@@ -640,44 +724,46 @@ class AdpDetectedResults(db.Model):
                           }
     """
     __table_name__ = 'adp_detected_results'
-    __table_args__ = {"schema": "adp_beta"}
-    time_aggregation = db.Column(db.String(2))
-    detection_id = db.Column(db.BigInteger(), db.ForeignKey(AdpDetectionDefinition.detection_id), primary_key=True)
-    detection_group = db.Column(db.String(550), primary_key=True)
+    time_aggregation = db.Column(db.String(2),primary_key=True)
     date_time_utc = db.Column(db.DateTime(), primary_key=True)
+    detection_id = db.Column(db.BigInteger(), db.ForeignKey(DetectionDefinition.detection_id), primary_key=True)
+    detection_group = db.Column(db.String(550), primary_key=True)
+    uscc_ci_name = db.Column(db.String(255), nullable=True)
     detection_period_group = db.Column(db.String(100))
     date_time = db.Column(db.TIMESTAMP())
     if DIALECT == 'Oracle':
         observation_count = db.Column(oracle.NUMBER())
         expected_observation_count = db.Column(oracle.NUMBER())
-        metric_value = db.Column(oracle.NUMBER())  
-        expected_value = db.Column(oracle.NUMBER())  
-        lower_threshold = db.Column(oracle.NUMBER())  
-        upper_threshold = db.Column(oracle.NUMBER())  
+        metric_value = db.Column(oracle.NUMBER())
+        expected_value = db.Column(oracle.NUMBER())
+        lower_threshold = db.Column(oracle.NUMBER())
+        upper_threshold = db.Column(oracle.NUMBER())
         period_group_count = db.Column(oracle.NUMBER())
         days_in_baseline = db.Column(oracle.NUMBER())
     else:
         observation_count = db.Column(db.Numeric())
         expected_observation_count = db.Column(db.Numeric())
-        metric_value = db.Column(db.Numeric())  
-        expected_value = db.Column(db.Numeric())  
-        lower_threshold = db.Column(db.Numeric())  
-        upper_threshold = db.Column(db.Numeric())  
+        metric_value = db.Column(db.Numeric())
+        expected_value = db.Column(db.Numeric())
+        lower_threshold = db.Column(db.Numeric())
+        upper_threshold = db.Column(db.Numeric())
         period_group_count = db.Column(db.Numeric())
         days_in_baseline = db.Column(db.Numeric())
     final_anomaly = db.Column(db.Numeric())
-    meta_data = db.Column(db.String(9192))
+    meta_data_json = db.Column(db.String(9192))
     published_flag = db.Column(db.Numeric())
     realtime_transition_date = db.Column(db.TIMESTAMP())
     rec_create_date = db.Column(db.DateTime())
     detection_name = db.Column(db.String(255))
-    uscc_ci_name = db.Column(db.String(255))
+
+    __table_args__ = (db.PrimaryKeyConstraint(name="adp_detected_results_idx_pk"),
+                      db.CheckConstraint("META_DATA_JSON IS JSON", name="dr_meta_data_json_is_json"),)
 
     def __init__(self, detection_id, detection_group, date_time_utc, detection_period_group, date_time,
                  observation_count,
                  expected_observation_count, metric_value, expected_value, lower_threshold, upper_threshold,
                  period_group_count,
-                 days_in_baseline, final_anomaly, meta_data, published_flag, realtime_transition_date,
+                 days_in_baseline, final_anomaly, published_flag, realtime_transition_date, meta_data_json={},
                  rec_create_date=datetime.utcnow(), uscc_ci_name=None, time_aggregation=None):
         self.detection_id = detection_id
         self.detection_group = detection_group
@@ -693,7 +779,7 @@ class AdpDetectedResults(db.Model):
         self.period_group_count = period_group_count
         self.days_in_baseline = days_in_baseline
         self.final_anomaly = final_anomaly
-        self.meta_data = meta_data if meta_data is not None else dict()
+        self.meta_data_json = meta_data_json if meta_data_json is not None else dict()
         self.published_flag = published_flag
         self.realtime_transition_date = realtime_transition_date
         self.rec_create_date = rec_create_date
@@ -714,7 +800,8 @@ class AdpDetectedResults(db.Model):
 
 class AdpAlarmSpecDefinition(db.Model):
     __table_name__ = 'adp_alarm_spec_definition'
-    alarm_spec_id = db.Column(db.BigInteger, server_default=db.text('adp_alarm_spec_def_pk_seq.nextval'), primary_key=True,
+    alarm_spec_id = db.Column(db.BigInteger, Sequence(name='adp_alarm_spec_def_pk_seq', start=1, increment=1),
+                              primary_key=True,
                               comment='Automatically Generated Key')
     event_id = db.Column(db.BigInteger)
     alarm_spec_description = db.Column(db.String(4000))
@@ -737,18 +824,19 @@ class AdpAlarmSpecDefinition(db.Model):
     alarm_spec_status = db.Column(db.String(4000))
     rec_create_date = db.Column(db.TIMESTAMP())
     last_update_date = db.Column(db.TIMESTAMP())
-    __table_args__ = (db.CheckConstraint("ALARM_SPEC_API_TEMPLATE_JSON IS JSON", name="alarm_spec_api_template_json_is_json"),
-                      db.PrimaryKeyConstraint(name="idx_adp_alarm_spec_def_pk"),
-                      {"schema": "adp_beta"},
-                      )
+    __table_args__ = (
+        db.CheckConstraint("ALARM_SPEC_API_TEMPLATE_JSON IS JSON", name="alarm_spec_api_template_json_is_json"),
+        db.PrimaryKeyConstraint(name="idx_adp_alarm_spec_def_pk"),
+    )
 
-    def __init__(self, event_id, alarm_spec_description, alarm_spec_cti_category, alarm_spec_technology,
+    def __init__(self, alarm_spec_id, event_id, alarm_spec_description, alarm_spec_cti_category, alarm_spec_technology,
                  alarm_spec_notes, alarm_spec_handling_severity, alarm_spec_handling_urgency,
                  alarm_spec_handling_priority, alarm_spec_handling_impact, alarm_spec_handling_owner,
                  alarm_spec_handling_callout, alarm_spec_handling_routing, alarm_spec_handling_active,
                  alarm_spec_clearing_alarm_flag, alarm_spec_clearing_alarm, alarm_spec_api_template_json,
                  alarm_spec_nnoc_approver, alarm_spec_nnoc_approved_date, alarm_spec_status,
                  rec_create_date=datetime.utcnow(), last_update_date=datetime.utcnow()):
+        self.alarm_spec_id = alarm_spec_id
         self.event_id = event_id
         self.alarm_spec_description = alarm_spec_description
         self.alarm_spec_cti_category = alarm_spec_cti_category
@@ -785,7 +873,8 @@ class AdpAlarmSpecDefinition(db.Model):
 
 class AdpDispositionType(db.Model):
     __table_name__ = 'adp_disposition_type'
-    disposition_type_id = db.Column(db.BigInteger, server_default=db.text('adp_disp_type_pk_seq.nextval'), primary_key=True, comment='Automatically Generated Key')
+    disposition_type_id = db.Column(db.BigInteger, Sequence(name='adp_disp_type_pk_seq', start=1, increment=1),
+                                    primary_key=True, comment='Automatically Generated Key')
     disposition_type_name = db.Column(db.String(80))
     disposition_type_status = db.Column(db.String(20))
     disposition_type_json = db.Column(db.String(4000))
@@ -794,10 +883,10 @@ class AdpDispositionType(db.Model):
     last_update_date = db.Column(db.TIMESTAMP())
     __table_args__ = (db.CheckConstraint("DISPOSITION_TYPE_JSON IS JSON", name="disposition_type_json_is_json"),
                       db.PrimaryKeyConstraint(name="idx_adp_disp_type_pk"),
-                      {"schema": "adp_beta"},
                       )
-    
-    def __init__(self, disposition_type_id, disposition_type_name, disposition_type_status, disposition_type_json, disposition_type_notes, rec_create_date=datetime.utcnow(), last_update_date=datetime.utcnow()):
+
+    def __init__(self, disposition_type_id, disposition_type_name, disposition_type_status, disposition_type_json,
+                 disposition_type_notes, rec_create_date=datetime.utcnow(), last_update_date=datetime.utcnow()):
         self.disposition_type_id = disposition_type_id
         self.disposition_type_name = disposition_type_name
         self.disposition_type_status = disposition_type_status
@@ -816,26 +905,34 @@ class AdpDispositionType(db.Model):
 
     def __repr__(self):
         return self.__str__()
-        
+
 
 class AdpDispositionDefinition(db.Model):
     __table_name__ = 'adp_disposition_definition'
-    disposition_id = db.Column(db.BigInteger, server_default=db.text('adp_disp_definition_pk_seq.nextval'), primary_key=True, comment='Automatically Generated Key')
-    detection_id = db.Column(db.BigInteger, db.ForeignKey(AdpDetectionDefinition.detection_id), primary_key=True, comment='Foreign Key to detection_definition')
+    disposition_id = db.Column(db.BigInteger, Sequence(name='adp_disp_definition_pk_seq', start=1, inrement=1),
+                               primary_key=True, comment='Automatically Generated Key')
+    detection_id = db.Column(db.BigInteger, db.ForeignKey(DetectionDefinition.detection_id), primary_key=True,
+                             comment='Foreign Key to detection_definition')
     disposition_status = db.Column(db.String(20))
-    disposition_type_id = db.Column(db.BigInteger, db.ForeignKey(AdpDispositionType.disposition_type_id), comment='Foreign Key to Disposition_Type')
+    disposition_type_id = db.Column(db.BigInteger, db.ForeignKey(AdpDispositionType.disposition_type_id),
+                                    comment='Foreign Key to Disposition_Type')
     disposition_parameters_json = db.Column(db.String(4000), comment='JSON parseable string of disposition parameters')
-    disposition_notes = db.Column(db.String(4000), comment='Documentation describing any relevant details regarding this disposition definition')
-    owner_email = db.Column(db.String(1000), comment='Email address of person responsible for this disposition definition')
-    updated_by_email = db.Column(db.String(100), comment='Email address of person who made last change for this disposition definition')
+    disposition_notes = db.Column(db.String(4000),
+                                  comment='Documentation describing any relevant details regarding this disposition definition')
+    owner_email = db.Column(db.String(1000),
+                            comment='Email address of person responsible for this disposition definition')
+    updated_by_email = db.Column(db.String(100),
+                                 comment='Email address of person who made last change for this disposition definition')
     rec_create_date = db.Column(db.TIMESTAMP())
     last_update_date = db.Column(db.TIMESTAMP())
-    __table_args__ = (db.CheckConstraint("DISPOSITION_PARAMETERS_JSON IS JSON", name="disposition_parameters_json_is_json"),
-                      db.PrimaryKeyConstraint(name="idx_adp_disp_def_pk"),
-                      {"schema": "adp_beta"},
-                      )
-    
-    def __init__(self, disposition_id, detection_id, disposition_status, disposition_type_id, disposition_parameters_json, disposition_notes, owner_email, updated_by_email, rec_create_date=datetime.utcnow(), last_update_date=datetime.utcnow()):
+    __table_args__ = (
+        db.CheckConstraint("DISPOSITION_PARAMETERS_JSON IS JSON", name="disposition_parameters_json_is_json"),
+        db.PrimaryKeyConstraint(name="idx_adp_disp_def_pk"),
+    )
+
+    def __init__(self, disposition_id, detection_id, disposition_status, disposition_type_id,
+                 disposition_parameters_json, disposition_notes, owner_email, updated_by_email,
+                 rec_create_date=datetime.utcnow(), last_update_date=datetime.utcnow()):
         self.disposition_id = disposition_id
         self.detection_id = detection_id
         self.disposition_status = disposition_status
@@ -856,31 +953,45 @@ class AdpDispositionDefinition(db.Model):
         return f"{object_str}{', '.join(list_o_attrs)})"
 
     def __repr__(self):
-        return self.__str__()        
-        
+        return self.__str__()
+
 
 class AdpDispositionQueue(db.Model):
     __table_name__ = 'adp_disposition_queue'
-    disposition_queue_id = db.Column(db.BigInteger, server_default=db.text('adp_disp_queue_pk_seq.nextval'), primary_key=True, comment='Automatically Generated Key')
-    disposition_id = db.Column(db.BigInteger, db.ForeignKey(AdpDispositionDefinition.disposition_id), primary_key=True, comment='Foreign Key to disposition_definition')
-    detection_id = db.Column(db.BigInteger, db.ForeignKey(AdpDetectionDefinition.detection_id), primary_key=True, comment='Foreign Key to detection_definition')
+    disposition_queue_id = db.Column(db.BigInteger, Sequence(name='adp_disp_queue_pk_seq', start=1, increment=1),
+                                     primary_key=True, comment='Automatically Generated Key')
+    disposition_id = db.Column(db.BigInteger, db.ForeignKey(AdpDispositionDefinition.disposition_id), primary_key=True,
+                               comment='Foreign Key to disposition_definition')
+    detection_id = db.Column(db.BigInteger, db.ForeignKey(DetectionDefinition.detection_id), primary_key=True,
+                             comment='Foreign Key to detection_definition')
     arrival_time = db.Column(db.TIMESTAMP(), comment='Time of arrival of the anomaly event')
-    scheduled_time = db.Column(db.TIMESTAMP(), comment='Time representing the calculated disposition handling start time')
-    message_content_json = db.Column(db.String(4000), comment='JSON parseable string for any custom content to be available to the disposition_engine for the specific anomaly event')
-    disposition_content_json = db.Column(db.String(4000), comment='JSON parseable string containing the detected_results for the specific anomaly event')
+    scheduled_time = db.Column(db.TIMESTAMP(),
+                               comment='Time representing the calculated disposition handling start time')
+    message_content_json = db.Column(db.String(4000),
+                                     comment='JSON parseable string for any custom content to be available to the disposition_engine for the specific anomaly event')
+    disposition_content_json = db.Column(db.String(4000),
+                                         comment='JSON parseable string containing the detected_results for the specific anomaly event')
     item_status = db.Column(db.String(20))
     rec_create_date = db.Column(db.TIMESTAMP())
-    
-    def __init__(self, disposition_queue_id, disposition_id, detection_id, arrival_time, scheduled_time, message_content_json, disposition_content_json, item_status, rec_create_date=datetime.utcnow()):
+    last_update_date = db.Column(db.TIMESTAMP())
+    __table_args__ = (
+        db.CheckConstraint("MESSAGE_CONTENT_JSON IS JSON", name="message_content_json_is_json"),
+        db.CheckConstraint("DISPOSITION_CONTENT_JSON IS JSON", name="disposition_content_json_is_json"),
+        db.PrimaryKeyConstraint(name="idx_adp_disp_def_pk"),
+    )
+
+    def __init__(self, disposition_queue_id, disposition_id, detection_id, arrival_time, scheduled_time,
+                 message_content_json, disposition_content_json, item_status, rec_create_date=datetime.utcnow(), last_update_date=datetime.utcnow()):
         self.disposition_queue_id = disposition_queue_id
         self.disposition_id = disposition_id
         self.detection_id = detection_id
         self.arrival_time = arrival_time
         self.scheduled_time = scheduled_time
-        self.message_content_json = message_content_json  if message_content_json is not None else dict()
+        self.message_content_json = message_content_json if message_content_json is not None else dict()
         self.disposition_content_json = disposition_content_json if disposition_content_json is not None else dict()
         self.item_status = item_status
         self.rec_create_date = rec_create_date
+        self.last_update_date = last_update_date
 
     def __str__(self):
         object_str = f"{self.__class__.__name__}("
@@ -891,7 +1002,4 @@ class AdpDispositionQueue(db.Model):
         return f"{object_str}{', '.join(list_o_attrs)})"
 
     def __repr__(self):
-        return self.__str__()  
-    
-    
-    
+        return self.__str__()

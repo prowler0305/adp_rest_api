@@ -6,9 +6,9 @@ from flask_restful import Resource
 from marshmallow import Schema
 from sqlalchemy import desc
 
-from adp_rest_api.models import db, AdpDetectionDefinitions
+from adp_rest_api.models import db, DetectionDefinition
 from adp_rest_api.resources.detection_definition.schemas.detection_definition import \
-    SingleQueryDetectionDefinitionSchema, DetectionDefinitionPaginationSchema, DetectionDefinitionVerbosePaginationSchema
+    SingleQueryDetectionDefinitionSchema, DetectionDefinitionPaginationSchema, DetectionDefinitionVerbosePaginationSchema, DetectionDefinitionInternalPaginationSchema
 from adp_rest_api.resources.base_schemas import CommonRequestParamsSchema
 
 
@@ -25,8 +25,10 @@ class DetectionDefinition(Resource):
         return: JSON object of fields
         """
         request_params = SingleQueryDetectionDefinitionSchema().load(data=request.args)
-        detection_def = db.session.query(AdpDetectionDefinitions).filter(
-            AdpDetectionDefinitions.detection_id == request_params.get("detection_id")).paginate()
+        detection_def = db.session.query(DetectionDefinition).filter(
+            DetectionDefinition.detection_id == request_params.get("detection_id")).paginate()
+        if request_params.get("internal_only"):
+            return jsonify(DetectionDefinitionInternalPaginationSchema().dump(detection_def))
         if request_params.get("verbose"):
             return jsonify(DetectionDefinitionVerbosePaginationSchema().dump(detection_def))
         return jsonify(DetectionDefinitionPaginationSchema().dump(detection_def))
