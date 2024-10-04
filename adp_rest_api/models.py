@@ -24,8 +24,8 @@ def _add_suffixes(element, compiler, **kw):
 
 
 class ConnectionDefinition(db.Model):
-    __table_name__ = 'connection_definition'
-    conn_id = db.Column(db.BigInteger, Sequence('conn_id_pk_seq', start=1, increment=5), primary_key=True,
+    __table_name__ = 'adp_connection_definition'
+    conn_id = db.Column(db.BigInteger, Sequence('adp_conn_id_pk_seq', start=1, increment=5), primary_key=True,
                             comment='Automatically Generated Key')
     connection_name = db.Column(db.String(256), nullable=False, comment='Connection Definition Name')
     conn_type_id = db.Column(db.BigInteger, db.ForeignKey("connection_type.conn_type_id"), nullable=False,
@@ -61,10 +61,12 @@ class ConnectionDefinition(db.Model):
                                  comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
     update_by_email_addr = db.Column(db.String(4000),
                                      comment='Email address to contact regarding this definition use comma to separate addresses')
-    adp_def = db.relationship("DetectionDefinition", backref="connection_def", lazy=True)
-    __table_args__ = (db.CheckConstraint("CONN_SETTINGS_JSON IS JSON", name="conn_settings_is_json"),
-                      db.CheckConstraint("CONNECTION_PARAMETERS_JSON IS JSON", name="connection_parameters_is_json"),
-                      db.PrimaryKeyConstraint(name="connection_definition_idx_pk"),)
+
+    adp_def_baseline = db.relationship(argument="DetectionDefinition", backref="baseline_connection_def", foreign_key=["baseline_conn_id"], lazy=True)
+    adp_def_realtime = db.relationship(argument="DetectionDefinition", backref="realtime_connection_def", foreign_key=["realtime_conn_id"], lazy=True)
+    __table_args__ = (db.CheckConstraint("CONN_SETTINGS_JSON IS JSON", name="adp_conn_settings_is_json"),
+                      db.CheckConstraint("CONNECTION_PARAMETERS_JSON IS JSON", name="adp_connection_parameters_is_json"),
+                      db.PrimaryKeyConstraint(name="adp_connection_definition_idx_pk"),)
 
     def __init__(self, conn_id, connection_name, conn_type_id, conn_status, owner_email_addr, runerr_alert_email_addr,
                  update_by_email_addr, rec_create_date, host=None, port=None, service=None, schema=None, realm=None,
@@ -111,8 +113,8 @@ class ConnectionDefinition(db.Model):
 
 
 class ConnectionType(db.Model):
-    __table_name__ = 'connection_type'
-    conn_type_id = db.Column(db.BigInteger, Sequence(name='conn_type_pk_seq', start=1, increment=5), primary_key=True,
+    __table_name__ = 'adp_connection_type'
+    conn_type_id = db.Column(db.BigInteger, Sequence(name='adp_conn_type_pk_seq', start=1, increment=5), primary_key=True,
                              comment='Automatically generated key')
     conn_type_name = db.Column(db.String(256), nullable=False, comment='Connection type name')
     conn_type_status = db.Column(db.String(30), comment='Connection type status one of Defined, Approved, Suspended')
@@ -137,8 +139,8 @@ class ConnectionType(db.Model):
     pipeline_uri_template = db.Column(db.String(256),
                                       comment='Contains a template that reference the appropriate pipeline service in the platform via the correct internal service route')
     connection_definition = db.relationship(ConnectionDefinition, backref="connection_type", lazy=True)
-    __table_args__ = (db.CheckConstraint("CONN_TYPE_PARAMETERS_JSON IS JSON", name="conn_type_parameters_is_json"),
-                      db.PrimaryKeyConstraint(name="connection_type_idx_pk"),)
+    __table_args__ = (db.CheckConstraint("CONN_TYPE_PARAMETERS_JSON IS JSON", name="adp_conn_type_parameters_is_json"),
+                      db.PrimaryKeyConstraint(name="adp_connection_type_idx_pk"),)
 
     def __init__(self, conn_type_id, conn_type_name, conn_type_status, owner_email_addr, rec_create_date, pipeline_uri_template,
                  driver=None, url_template=None, conn_variable_list=None, conn_type_parameters_json=None,
@@ -188,12 +190,12 @@ class AdpStatus(db.Model):
     last_update_date = db.Column(db.DateTime(),
                                  comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
     adp_definition = db.relationship("DetectionDefinition", backref="adp_status_detail", lazy=True)
-    __table_args__ = (db.CheckConstraint("SCHEDULING_PARAMETERS_JSON IS JSON", name="scheduling_parameters_is_json"),
-                      db.CheckConstraint("STATUS_PARAMETERS_JSON IS JSON", name="status_parameters_is_json"),
-                      db.CheckConstraint("ROLES_JSON IS JSON", name="roles_is_json"),
+    __table_args__ = (db.CheckConstraint("SCHEDULING_PARAMETERS_JSON IS JSON", name="adp_scheduling_parameters_is_json"),
+                      db.CheckConstraint("STATUS_PARAMETERS_JSON IS JSON", name="adp_status_parameters_is_json"),
+                      db.CheckConstraint("ROLES_JSON IS JSON", name="adp_roles_is_json"),
                       db.CheckConstraint("DATA_QUALITY_PARAMETERS_JSON IS JSON",
-                                         name="data_quality_parameters_is_json"),
-                      db.CheckConstraint("PROMOTION_PARAMETERS_JSON IS JSON", name="promotion_parameters_is_json"),
+                                         name="adp_data_quality_parameters_is_json"),
+                      db.CheckConstraint("PROMOTION_PARAMETERS_JSON IS JSON", name="adp_promotion_parameters_is_json"),
                       db.PrimaryKeyConstraint(name="adp_status_idx_pk"),)
 
     def __init__(self, adp_status, scheduling_parameters_json, supported_by_email_json, owner_email_json,
@@ -226,8 +228,8 @@ class AdpStatus(db.Model):
 
 
 class PartitionPolicy(db.Model):
-    __table_name__ = 'partition_policy'
-    partition_policy_id = db.Column(db.BigInteger, Sequence(name='part_policy_pk_seq', start=1, increment=5),
+    __table_name__ = 'adp_partition_policy'
+    partition_policy_id = db.Column(db.BigInteger, Sequence(name='adp_part_policy_pk_seq', start=1, increment=5),
                                     primary_key=True, comment='Automatically Generated Key')
     schema_name = db.Column(db.String(30), nullable=False, comment='Schema of table needing retention enforcement')
     table_name = db.Column(db.String(30), nullable=False, comment='Table needing retention enforcement')
@@ -264,8 +266,8 @@ class PartitionPolicy(db.Model):
     subpartition_db_date_trunc_format = db.Column(db.String(20), nullable=True,
                                                   comment='Format String used by partitioned table backend database for ensuring logical start/stop timestamps for partitioning, only populate when subpartition_strategy is range_date.  Recommend never using smaller time granularity than hourly')
     policy_parameters_json = db.Column(db.CLOB(), nullable=True, comment='JSON Parseable parameter structure.')
-    __table_args__ = (db.CheckConstraint("POLICY_PARAMETERS_JSON IS JSON", name="policy_parameters_is_json"),
-                      db.PrimaryKeyConstraint(name="partition_policy_idx_pk"),)
+    __table_args__ = (db.CheckConstraint("POLICY_PARAMETERS_JSON IS JSON", name="adp_policy_parameters_is_json"),
+                      db.PrimaryKeyConstraint(name="adp_partition_policy_idx_pk"),)
 
     def __init__(self, partition_policy_id, schema_name, table_name, partition_column_name, partition_name_template, extension_unit,
                  extension_size, extension_quantity, retention_unit, retention_quantity, partition_name=None,
@@ -313,8 +315,8 @@ class PartitionPolicy(db.Model):
 
 
 class DetectionDefinition(db.Model):
-    __table_name__ = 'detection_definition'
-    detection_id = db.Column(db.BigInteger, Sequence(name='detection_def_pk_seq', start=1, increment=1), primary_key=True,
+    __table_name__ = 'adp_detection_definition'
+    detection_id = db.Column(db.BigInteger, Sequence(name='adp_detection_def_pk_seq', start=1, increment=1), primary_key=True,
                              comment='Automatically Generated Key')
     detection_name = db.Column(db.String(256), nullable=False, comment='Adp Definition Name')
     adp_status = db.Column(db.String(30), db.ForeignKey(AdpStatus.adp_status), nullable=False,
@@ -353,12 +355,12 @@ class DetectionDefinition(db.Model):
     last_update_date = db.Column(db.DateTime(),
                                  comment='Should be updated anytime a change is made to any element in the record except updates to baseline/realtime timeagg json progress tracking fields.  Should match rec_create_date until first change is saved.')
     __table_args__ = (
-        db.CheckConstraint("BASELINE_PARAMETERS_JSON IS JSON", name="baseline_parameters_is_json"),
-        db.CheckConstraint("BASELINE_TIME_AGG_JSON IS JSON", name="baseline_time_agg_is_json"),
-        db.CheckConstraint("REALTIME_PARAMETERS_JSON IS JSON", name="realtime_parameters_is_json"),
-        db.CheckConstraint("REALTIME_TIME_AGG_JSON IS JSON", name="realtime_time_agg_is_json"),
-        db.CheckConstraint("DEFAULT_CONN_SETTINGS_JSON IS JSON", name="default_conn_settings_is_json"),
-        db.PrimaryKeyConstraint(name="detection_definition_idx_pk"))
+        db.CheckConstraint("BASELINE_PARAMETERS_JSON IS JSON", name="adp_baseline_parameters_is_json"),
+        db.CheckConstraint("BASELINE_TIME_AGG_JSON IS JSON", name="adp_baseline_time_agg_is_json"),
+        db.CheckConstraint("REALTIME_PARAMETERS_JSON IS JSON", name="adp_realtime_parameters_is_json"),
+        db.CheckConstraint("REALTIME_TIME_AGG_JSON IS JSON", name="adp_realtime_time_agg_is_json"),
+        db.CheckConstraint("DEFAULT_CONN_SETTINGS_JSON IS JSON", name="adp_default_conn_settings_is_json"),
+        db.PrimaryKeyConstraint(name="adp_detection_definition_idx_pk"))
 
     def __init__(self, detection_id, detection_name, adp_status, owner_email_addr,
                  rec_create_date=datetime.utcnow(), baseline_conn_id=None, baseline_methodology_id=None,
@@ -402,8 +404,8 @@ class DetectionDefinition(db.Model):
 
 
 class BaselineMethodologyType(db.Model):
-    __table_name__ = 'baseline_methodology_type'
-    baseline_methodology_id = db.Column(db.BigInteger, Sequence(name='base_meth_pk_seq', start=10, increment=10),
+    __table_name__ = 'adp_baseline_methodology_type'
+    baseline_methodology_id = db.Column(db.BigInteger, Sequence(name='adp_base_meth_pk_seq', start=10, increment=10),
                                         primary_key=True, comment="Autogenerated primary key")
     methodology_name = db.Column(db.String(150), nullable=False, unique=True,
                                  comment="Descriptive name of the Methodology must be unique")  # INFO: use for existence query
@@ -456,8 +458,8 @@ class BaselineMethodologyType(db.Model):
 
 
 class RealtimeMethodologyType(db.Model):
-    __table_name__ = 'realtime_methodology_type'
-    realtime_methodology_id = db.Column(db.BigInteger, Sequence(name='realtime_meth_pk_seq', start=1000, increment=10),
+    __table_name__ = 'adp_realtime_methodology_type'
+    realtime_methodology_id = db.Column(db.BigInteger, Sequence(name='adp_realtime_meth_pk_seq', start=1000, increment=10),
                                         primary_key=True)
     methodology_name = db.Column(db.String(150), nullable=False, unique=True,
                                  comment="Descriptive name of the Methodology must be unique")  # INFO: use for existence query
@@ -478,8 +480,8 @@ class RealtimeMethodologyType(db.Model):
     last_update_date = db.Column(db.DateTime(),
                                  comment='Should be updated anytime a change is made to any element in the record.  Should match rec_create_date until first change is saved.')
     adp_definition = db.relationship(DetectionDefinition, backref="realtime_methodology_type_detail", lazy=True)
-    __table_args__ = (db.CheckConstraint("METHODOLOGY_JSON IS JSON", name="methodology_realtime_is_json"),
-                      db.PrimaryKeyConstraint(name="realtime_methodology_idx_pk"),)
+    __table_args__ = (db.CheckConstraint("METHODOLOGY_JSON IS JSON", name="adp_methodology_realtime_is_json"),
+                      db.PrimaryKeyConstraint(name="adp_realtime_methodology_idx_pk"),)
 
     def __init__(self, realtime_methodology_id, methodology_name, methodology_status, owner_email_addr,
                  rec_create_date, supported_by_email_addr=None, methodology_template=None,
@@ -539,10 +541,10 @@ class AdpMeasurements(db.Model):
           }
     """
     __table_name__ = 'adp_measurements'
+    time_aggregation = db.Column(db.String(2), primary_key=True, nullable=False, comment='Measurement Time Agg')
     detection_id = db.Column(db.BigInteger, db.ForeignKey(DetectionDefinition.detection_id), primary_key=True,
                              nullable=False,
                              comment='Foreign Key tied to adp_definitions')
-    time_aggregation = db.Column(db.String(2), primary_key=True, nullable=False, comment='Measurement Time Agg')
     run_type = db.Column(db.String(20), primary_key=True, Nullable=False, comment='RunType - valid choices are Baseline,Realtime,Disposition')
     instance_id = db.Column(db.String(15), primary_key=True, nullable=False, comment='Instance ID from microservice')
     measurement_name = db.Column(db.String(256), primary_key=True, nullable=False, comment='Name of the measurement')
@@ -558,13 +560,14 @@ class AdpMeasurements(db.Model):
     last_run_utc = db.Column(db.DateTime(), comment='Date/Time used for the processing of this instance')
     rec_create_date = db.Column(db.DateTime(), comment='Record Create Date')
     __table_args__ = (db.PrimaryKeyConstraint(name="adp_measurements_idx_pk"),
-                      db.CheckConstraint("MEASUREMENT_JSON IS JSON", name="measurement_json_is_json"),)
+                      db.CheckConstraint("MEASUREMENT_JSON IS JSON", name="adp_measurement_json_is_json"),)
 
-    def __init__(self, detection_id, time_aggregation, instance_id, measurement_time, measurement_name,
+    def __init__(self, detection_id, time_aggregation, run_type, instance_id, measurement_time, measurement_name,
                  measurement_value,
                  measurement_type, measurement_json, last_run_utc, rec_create_date):
         self.detection_id = detection_id
         self.time_aggregation = time_aggregation
+        self.run_type = run_type
         self.instance_id = instance_id
         self.measurement_time = measurement_time
         self.measurement_name = measurement_name
@@ -657,7 +660,7 @@ class AdpBaselineResults(db.Model):
     rec_create_date = db.Column(db.DateTime(), nullable=False, comment='Record Create Date')
     last_update_date = db.Column(db.DateTime(), nullable=False, comment='Date of last update')
     __table_args__ = (db.PrimaryKeyConstraint(name="adp_baseline_results_idx_pk"),
-                      db.CheckConstraint("META_DATA_JSON IS JSON", name="br_meta_data_json_is_json"),)
+                      db.CheckConstraint("META_DATA_JSON IS JSON", name="adp_br_meta_data_json_is_json"),)
 
     def __init__(self, detection_id, time_aggregation, detection_group, date_time_utc, detection_period_group,
                  date_time, detection_name, expected_observation_count, expected_value, lower_baseline, upper_baseline,
@@ -730,7 +733,7 @@ class AdpDetectedResults(db.Model):
     detection_group = db.Column(db.String(550), primary_key=True)
     uscc_ci_name = db.Column(db.String(255), nullable=True)
     detection_period_group = db.Column(db.String(100))
-    date_time = db.Column(db.TIMESTAMP())
+    date_time = db.Column(db.DateTime())
     if DIALECT == 'Oracle':
         observation_count = db.Column(oracle.NUMBER())
         expected_observation_count = db.Column(oracle.NUMBER())
@@ -756,8 +759,9 @@ class AdpDetectedResults(db.Model):
     rec_create_date = db.Column(db.DateTime())
     detection_name = db.Column(db.String(255))
 
-    __table_args__ = (db.PrimaryKeyConstraint(name="adp_detected_results_idx_pk"),
-                      db.CheckConstraint("META_DATA_JSON IS JSON", name="dr_meta_data_json_is_json"),)
+    __table_args__ = (db.Index( 'adp_det_results_local_kpi_id',"kpi_id"),
+                      db.PrimaryKeyConstraint(name="adp_detected_results_idx_pk"),
+                      db.CheckConstraint("META_DATA_JSON IS JSON", name="adp_dr_meta_data_json_is_json"),)
 
     def __init__(self, detection_id, detection_group, date_time_utc, detection_period_group, date_time,
                  observation_count,
@@ -825,8 +829,8 @@ class AdpAlarmSpecDefinition(db.Model):
     rec_create_date = db.Column(db.TIMESTAMP())
     last_update_date = db.Column(db.TIMESTAMP())
     __table_args__ = (
-        db.CheckConstraint("ALARM_SPEC_API_TEMPLATE_JSON IS JSON", name="alarm_spec_api_template_json_is_json"),
-        db.PrimaryKeyConstraint(name="idx_adp_alarm_spec_def_pk"),
+        db.CheckConstraint("ALARM_SPEC_API_TEMPLATE_JSON IS JSON", name="adp_alarm_spec_api_template_json_is_json"),
+        db.PrimaryKeyConstraint(name="adp_idx_adp_alarm_spec_def_pk"),
     )
 
     def __init__(self, alarm_spec_id, event_id, alarm_spec_description, alarm_spec_cti_category, alarm_spec_technology,
@@ -881,8 +885,8 @@ class AdpDispositionType(db.Model):
     disposition_type_notes = db.Column(db.String(4000))
     rec_create_date = db.Column(db.TIMESTAMP())
     last_update_date = db.Column(db.TIMESTAMP())
-    __table_args__ = (db.CheckConstraint("DISPOSITION_TYPE_JSON IS JSON", name="disposition_type_json_is_json"),
-                      db.PrimaryKeyConstraint(name="idx_adp_disp_type_pk"),
+    __table_args__ = (db.CheckConstraint("DISPOSITION_TYPE_JSON IS JSON", name="adp_disposition_type_json_is_json"),
+                      db.PrimaryKeyConstraint(name="adp_idx_adp_disp_type_pk"),
                       )
 
     def __init__(self, disposition_type_id, disposition_type_name, disposition_type_status, disposition_type_json,
@@ -926,8 +930,8 @@ class AdpDispositionDefinition(db.Model):
     rec_create_date = db.Column(db.TIMESTAMP())
     last_update_date = db.Column(db.TIMESTAMP())
     __table_args__ = (
-        db.CheckConstraint("DISPOSITION_PARAMETERS_JSON IS JSON", name="disposition_parameters_json_is_json"),
-        db.PrimaryKeyConstraint(name="idx_adp_disp_def_pk"),
+        db.CheckConstraint("DISPOSITION_PARAMETERS_JSON IS JSON", name="adp_disposition_parameters_json_is_json"),
+        db.PrimaryKeyConstraint(name="adp_idx_adp_disp_def_pk"),
     )
 
     def __init__(self, disposition_id, detection_id, disposition_status, disposition_type_id,
@@ -975,9 +979,9 @@ class AdpDispositionQueue(db.Model):
     rec_create_date = db.Column(db.TIMESTAMP())
     last_update_date = db.Column(db.TIMESTAMP())
     __table_args__ = (
-        db.CheckConstraint("MESSAGE_CONTENT_JSON IS JSON", name="message_content_json_is_json"),
-        db.CheckConstraint("DISPOSITION_CONTENT_JSON IS JSON", name="disposition_content_json_is_json"),
-        db.PrimaryKeyConstraint(name="idx_adp_disp_def_pk"),
+        db.CheckConstraint("MESSAGE_CONTENT_JSON IS JSON", name="adp_message_content_json_is_json"),
+        db.CheckConstraint("DISPOSITION_CONTENT_JSON IS JSON", name="adp_disposition_content_json_is_json"),
+        db.PrimaryKeyConstraint(name="adp_idx_adp_disp_def_pk"),
     )
 
     def __init__(self, disposition_queue_id, disposition_id, detection_id, arrival_time, scheduled_time,

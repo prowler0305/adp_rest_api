@@ -15,6 +15,7 @@ class MethodologyTypeSchemaBase(CommonRequestParamsSchema, Schema):
     methodology_name = fields.String()
     methodology_name_regex = fields.String(load_only=True)
     methodology_status = fields.String()
+    methodology_template = fields.String(dump_only=True)
     methodology_json = ResponseJSON(dump_only=True)
     owner_email_addr = fields.String(dump_only=True)
     supported_by_email_addr = fields.String(dump_only=True)
@@ -25,11 +26,13 @@ class MethodologyTypeSchemaBase(CommonRequestParamsSchema, Schema):
 
 
 class BaselineMethodologyTypeSchemaBase(MethodologyTypeSchemaBase):
-    baseline_methodology_id = fields.Integer
+    baseline_methodology_id = fields.Integer(dump_only=True)
+    baseline_methodology_template = fields.String(dump_only=True)
 
 
 class RealtimeMethodologyTypeSchemaBase(MethodologyTypeSchemaBase):
     realtime_methodology_id = fields.Integer
+    realtime_methodology_template = fields.String(dump_only=True)
 
 
 class SingleBaselineMethodologyTypeSchema(BaselineMethodologyTypeSchemaBase):
@@ -38,16 +41,8 @@ class SingleBaselineMethodologyTypeSchema(BaselineMethodologyTypeSchemaBase):
                  BaselineMethodologyType.query.with_entities(BaselineMethodologyType.baseline_methodology_id).distinct().all()]))
 
 
-class BaselineMethodologyTypeInternalSchema(SingleBaselineMethodologyTypeSchema):
-    methodology_template = fields.String(dump_only=True)
-
-
 class BaselineMethodologyTypesPaginationSchema(PaginationSchema):
     items = fields.List(fields.Nested(BaselineMethodologyTypeSchemaBase))
-
-
-class BaselineMethodologyTypeInternalPaginationSchema(PaginationSchema):
-    items = fields.List(fields.Nested(BaselineMethodologyTypeInternalSchema))
 
 
 class SingleRealtimeMethodologyTypeSchema(RealtimeMethodologyTypeSchemaBase):
@@ -56,13 +51,6 @@ class SingleRealtimeMethodologyTypeSchema(RealtimeMethodologyTypeSchemaBase):
                  RealtimeMethodologyType.query.with_entities(RealtimeMethodologyType.realtime_methodology_id).distinct().all()]))
 
 
-class RealtimeMethodologyTypeInternalSchema(SingleRealtimeMethodologyTypeSchema):
-    methodology_template = fields.String(dump_only=True)
-
-
 class RealtimeMethodologyTypesPaginationSchema(PaginationSchema):
-    items = fields.List(fields.Nested(MethodologyTypeSchemaBase))
+    items = fields.List(fields.Nested(RealtimeMethodologyTypeSchemaBase))
 
-
-class RealtimeMethodologyTypeInternalPaginationSchema(PaginationSchema):
-    items = fields.List(fields.Nested(RealtimeMethodologyTypeInternalSchema))

@@ -36,6 +36,7 @@ class BaseConfig:
     KEYTAB_PRINCIPLE = os.environ.get("keytab_principle")
     KRB_REFRESH_TIME = int(os.environ.get("krb_refresh_time", "28800"))
     MAX_PER_PAGE_CAP = int(os.environ.get("max_per_page_cap", "5000"))
+    SUPPORTED_TIME_AGGS = os.environ.get("supported_time_aggs", "1M,5M,QH,HR,DY,IW,MO,YR").split(',')
 
 class LocalConfig(BaseConfig):
     DEBUG = strtobool(os.environ.get("DEBUG", "True"))

@@ -4,7 +4,7 @@ from flask import current_app as adp_api, Response, request, jsonify
 from adp_rest_api import db
 from adp_rest_api.models import BaselineMethodologyType
 from adp_rest_api.resources.methodology_type.schemas.methodology_type import \
-    BaselineMethodologyTypeInternalPaginationSchema, BaselineMethodologyTypesPaginationSchema, \
+    BaselineMethodologyTypesPaginationSchema, \
     SingleBaselineMethodologyTypeSchema
 
 
@@ -23,6 +23,4 @@ class BaselineMethodology(Resource):
         schema = SingleBaselineMethodologyTypeSchema()
         request_params = schema.load(data=request.args)
         results = db.session.query(BaselineMethodologyType).filter_by(baseline_methodology_id=request_params.get("methodology_id")).paginate()
-        if request_params.get("internal_only"):
-            return jsonify(BaselineMethodologyTypeInternalPaginationSchema().dump(results))
         return jsonify(BaselineMethodologyTypesPaginationSchema().dump(results))

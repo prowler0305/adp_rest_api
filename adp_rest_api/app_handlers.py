@@ -2,7 +2,7 @@ from flask import current_app as platform_api
 from marshmallow import ValidationError
 
 from adp_rest_api.exceptions import InvalidJsonFormat
-from dynamic_config import DynamicConfig
+from adp_rest_api.dynamic_config import DynamicConfig
 from adp_rest_api.resources.errors import InternalServerError
 
 

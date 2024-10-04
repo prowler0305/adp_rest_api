@@ -1,7 +1,12 @@
-from flask_restful import Resource
-from flask import current_app as adp_api, Response, request
+from marshmallow import Schema, EXCLUDE, fields
+from marshmallow.validate import OneOf
 
-# from adp_rest_api.resources.connections.schemas.connection_definitions import ConnectionDefinitionSchema
+from adp_rest_api.app_helpers.custom_fields import ResponseJSON
+from adp_rest_api.models import DetectionDefinition
+from adp_rest_api.resources.base_schemas import CommonRequestParamsSchema, PaginationSchema
+from adp_rest_api.models import ConnectionDefinition
+from adp_rest_api.resources.connections.schemas.connection_definitions import ConnectionDefinitionSchema
+from adp_rest_api.resources.errors import EntryNotFoundError, MultipleEntriesExist
 
 
 class ConnDef(Resource):
@@ -16,20 +21,12 @@ class ConnDef(Resource):
         """
         Return the information about a specifically identified connection_definition ID.
 
-        :return: namedtuple with fields expected by the `decorators`: @conditional_marshal
+        :return: Response
         """
-        schema = ConnectionDefinitionSchema()
-        request_params = schema.load(data=request.args)
-        resp_tuple = namedtuple("ConnectionDefinitions", field_names=["data", "request_params", "envelope_name"])
-        """Set all body parameters as instance attributes of this class."""
-        for k, v in request_params_results.get("query").items():
-            setattr(self, k, v)
-        conn_def = ConnectionDefinition.query.get(self.conn_id)
-        if conn_def is not None:
-            return resp_tuple(data=[conn_def], request_params=request_params_results.get("query"),
-                              envelope_name="connection_definitions")
-        else:
-            raise EntryNotFoundError
+        request_params = SingleQueryConnectionDefinitionSchema().load(data=request.args)
+        connection_def = db.session.query(ConnectionDefinition).filter(
+            ConnectionDefinition.conn_id == request_params.get("conn_id")).paginate()
+        return jsonify(DetectionDefinitionPaginationSchema().dump(detection_def))
 
     def post(self) -> Response:
         """
@@ -73,7 +70,7 @@ class ConnDef(Resource):
                                                                      principal=get_args.get("principal"),
                                                                      topiclist=get_args.get("topiclist")).one_or_none()
         except MultipleResultsFound:
-            kpi_api.logger.exception(f"Data Integrity error, multiple entries already exist for connection definition with "
+            adp_api.logger.exception(f"Data Integrity error, multiple entries already exist for connection definition with "
                                      f"host: {get_args.get('host')} and "
                                      f"port: {get_args.get('port')} and "
                                      f"service: {get_args.get('service')}")

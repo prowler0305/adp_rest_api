@@ -6,6 +6,8 @@
         "SVC_PORT": 8080,
         "POSTGRES_HOST": "sdr01edb01.uscc.com",
         "POSTGRES_PORT": "5480",
+        "DB_HOST": "KPISDEV.USCC.COM",
+        "DB_PORT": "1521",
         "CPU_LIMIT": "1",
         "MEM_LIMIT": "5Gi",
         "REPLICAS": "0",
