@@ -21,8 +21,7 @@
       "prod": {
         "params": {
           "APP_ENV": "config.ProductionConfig",
-          "POSTGRES_HOST": "",
-          "POSTGRES_PORT": ""
+          "REPLICAS": "1"
         }
       },
       "templateName": "dc-svc-template",
