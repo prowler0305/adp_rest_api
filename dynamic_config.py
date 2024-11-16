@@ -7,6 +7,7 @@ from flask import current_app as platform_app
 from collections import namedtuple
 
 from adp_rest_api.exceptions import InvalidJsonFormat
+dir_path = os.path.dirname(os.path.realpath(__file__))
 
 
 class DynamicConfig(object):
@@ -14,6 +15,7 @@ class DynamicConfig(object):
     _config_file_map_dict = dict()
     _general_error_log_msg = f"Exception occurred in the DynamicConfig() class. See below exception for details."
     _contact_team_msg = "Please submit issue to SA3 Core Automation Team"
+    _config_file_path = None
     config_map_tuple = None
 
     @classmethod
@@ -41,31 +43,35 @@ class DynamicConfig(object):
         """
         config_map_resp = namedtuple("DynamicConfigMap", ['return_code', 'config_map_dict'])
         try:
-            file_modified_tuple = cls.file_modified(platform_app.config.get('ADP_PLATFORM_CONFIG_FILE'),
-                                                    cls._cached_file_stamp)
+            if cls._config_file_path is None:  # Is this the first time we are trying to set this up?
+                # Yes it is so lets see if the config class attribute is set
+                cls._config_file_path = platform_app.config.get("CONFIG_FILE")
+                if cls._config_file_path is None:  # Config class attribute is not set, so lets use the default config
+                    cls._config_file_path = os.path.join(dir_path, "app_config.json")
+                    platform_app.logger.warning(f"Settings variable 'CONFIG_FILE' is not set. Attempt to use default config file at location {cls._config_file_path}")
+            # Lets check if the configuration file has changed.
+            file_modified_tuple = cls.file_modified(cls._config_file_path, cls._cached_file_stamp)
         except TypeError:
-            err_msg = " Internal Server problem. Settings variable 'ADP_PLATFORM_CONFIG_FILE' is not set. " \
-                      "Check if environment variable 'adp_platform_config_file' is defined correctly." \
-                      "{}".format(cls._contact_team_msg)
+            err_msg = (f"Internal Server problem. Settings variable 'CONFIG_FILE' is not set. Check if environment "
+                       f"variable 'config_file' is defined correctly. {cls._contact_team_msg}")
             platform_app.logger.exception(f"{cls._general_error_log_msg}{err_msg}")
             cls.config_map_tuple = config_map_resp(return_code=False, config_map_dict=dict())
             return
         except FileNotFoundError:
-            err_msg = "Internal Server problem. KPI Platform Config file is not found. {}".format(cls._contact_team_msg)
+            err_msg = f"Internal Server problem. Platform Config file is not found at path {cls._config_file_path}. {cls._contact_team_msg}"
             platform_app.logger.exception(f"{cls._general_error_log_msg}{err_msg}")
             cls.config_map_tuple = config_map_resp(return_code=False, config_map_dict=dict())
             return
 
         if file_modified_tuple.modified_rc:
             cls._cached_file_stamp = file_modified_tuple.current_timestamp
-            with open(platform_app.config.get("KPI_PLATFORM_CONFIG_FILE")) as kpi_plat_config_fh:
+            with open(cls._config_file_path) as config_fh:
                 try:
-                    cls._config_file_map_dict = json.load(kpi_plat_config_fh)
+                    cls._config_file_map_dict = json.load(config_fh)
                 except JSONDecodeError:
-                    platform_app.logger.exception(
-                        f"Contents of file '{platform_app.config.get('KPI_PLATFORM_CONFIG_FILE')}' is not valid JSON")
+                    platform_app.logger.exception(f"Contents of file '{cls._config_file_path}' is not valid JSON")
                     cls.config_map_tuple = config_map_resp(return_code=False, config_map_dict=dict())
-                    raise InvalidJsonFormat(error_data="kpi_platform_config_file")
+                    raise InvalidJsonFormat(error_data="config_file")
 
         if strtobool(cls._config_file_map_dict.get("config_debug", "False")):
             platform_app.logger.info(json.dumps(cls._config_file_map_dict, indent=2))

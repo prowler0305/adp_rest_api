@@ -1,12 +1,10 @@
 from marshmallow import Schema, EXCLUDE, fields
 from marshmallow.validate import OneOf
 
-from adp_rest_api.models import AdpBaselineResults
-from adp_rest_api.resources.base_schemas import PaginationSchema
-from adp_rest_api.resources.parent_results_schema import ResultsBaseSchema
+from adp_rest_api.resources.base_schemas import PaginationSchema, CommonRequestParamsSchema
 
 
-class BaselineResultsSchemaBase(ResultsBaseSchema):
+class BaselineResultsSchemaBase(CommonRequestParamsSchema, Schema):
     class Meta:
         ordered = True
         unknown = EXCLUDE
@@ -14,9 +12,7 @@ class BaselineResultsSchemaBase(ResultsBaseSchema):
 
 
 class BaselineResultSchema(BaselineResultsSchemaBase):
-    detection_id = fields.Integer(required=True, validate=OneOf(
-        choices=[baseline_results.detection_id for baseline_results in
-                 AdpBaselineResults.query.with_entities(AdpBaselineResults.detection_id).distinct().all()]))
+    pass
 
 
 class BaselineResultsPaginationSchema(PaginationSchema):

@@ -1,15 +1,7 @@
-import copy
-import json
-
 from flask import Response, jsonify, current_app as adp_rest_api, request
 from flask_restful import Resource
 from marshmallow import Schema
-from sqlalchemy import desc
-
-from adp_rest_api.models import db, AdpDetectionDefinitions
-from adp_rest_api.resources.detection_definition.schemas.detection_definition import \
-    SingleQueryDetectionDefinitionSchema, DetectionDefinitionPaginationSchema, DetectionDefinitionVerbosePaginationSchema
-from adp_rest_api.resources.base_schemas import CommonRequestParamsSchema
+from adp_rest_api.resources.detection_definition.schemas.detection_definition import SingleQueryDetectionDefinitionSchema, DetectionDefinitionPaginationSchema
 
 
 class DetectionDefinition(Resource):
@@ -24,9 +16,4 @@ class DetectionDefinition(Resource):
         Retrieve an ADP Detection Definition by the primary key (detection_id).
         return: JSON object of fields
         """
-        request_params = SingleQueryDetectionDefinitionSchema().load(data=request.args)
-        detection_def = db.session.query(AdpDetectionDefinitions).filter(
-            AdpDetectionDefinitions.detection_id == request_params.get("detection_id")).paginate()
-        if request_params.get("verbose"):
-            return jsonify(DetectionDefinitionVerbosePaginationSchema().dump(detection_def))
-        return jsonify(DetectionDefinitionPaginationSchema().dump(detection_def))
+        return jsonify(dict(message="DetectionDefinition called successfully"))

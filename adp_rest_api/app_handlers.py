@@ -46,7 +46,7 @@ def override_app_log_level():
     :return:
     """
     platform_api.logger.setLevel(
-        DynamicConfig.config_map_tuple.config_map_dict.get("kpi_logging_level", "INFO").upper())
+        DynamicConfig.config_map_tuple.config_map_dict.get("logging_level", "INFO").upper())
 
 
 """
