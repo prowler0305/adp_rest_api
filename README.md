@@ -37,7 +37,7 @@ Once installed you will have two commands that you can use `pip-compile` and `pi
 
 ##### pip-compile
 Used for generating/updating a `requirements.txt` file from the `requirements.in`. Since this project is already established
-this command is not necessary unless a new top level package is specified in the `requirements.int` file.
+this command is not necessary unless a new top level package is specified in the `requirements.in` file.
 
 ```shell
 pip-compile requirements.in
@@ -54,17 +54,3 @@ Used for installing/upgrading/uninstalling the isolated environment to reflect e
 pip-sync # No arguments uses the default of requirements.txt as the filename.
 pip-sync <some_requirements_filename>
 ```
-
-### Environment Variables
-These are the variables that need to be defined when executing:
-
-| Variable Name | Description                                                          | Possible values/Examples                                                                                                                         |
-|---------------|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| `app_env`     | Indicates which class to use when configuring the Flask app instance | `config.LocalConfig`<br>`config.DevelopmentConfig`<br>`config.QaConfig`<br>`config.UatConfig`<br>`config.StgConfig`<br>`config.ProductionConfig` |
-| `db_user`     | POSTGRES server username                                             |                                                                                                                                                  |
-| `db_pass`     | Password for POSTGRES username                                       |                                                                                                                                                  |
-| `db_url`      | POSTGRES Host name                                                   | e.g. `ilscha03-devedb-01.uscc.com`                                                                                                               |                                                                                                              
-| `db_port`     | POSTGRES Port number                                                 | e.g. `5480`                                                                                                                                      |                                                                                                                                    
-| `db_name`     | POSTGRES database name                                               | `eoc_tracker`                                                                                                                                    |                                                                                                                                   
-| `DEBUG`       | Turn on or off Flask Debugger                                        | `True` or `False`                                                                                                                                |
-

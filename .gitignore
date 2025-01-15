@@ -179,3 +179,7 @@ cython_debug/
 # get used for local machine execution of the application. This can be anything from application configuration files to
 # data generation modules.
 local_dev
+
+# Private HTTP Client environment JSON file allows developers to use the HTTP client and specify sensitive information
+# that are substituted in .http files. (e.g. 3scale API keys, username, passwords, etc.)
+http-client/http-client.private.env.json
