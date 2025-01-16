@@ -19,6 +19,14 @@ class DynamicConfig(object):
     config_map_tuple = None
 
     @classmethod
+    def get_logging_detail_level(cls):
+        return int(cls.config_map_tuple.config_map_dict.get("logging_detail_level"))
+
+    @classmethod
+    def get_platform_maintainers(cls):
+        return cls.config_map_tuple.config_map_dict.get("platform_maintainers")
+
+    @classmethod
     def get_config_mapping(cls) -> namedtuple:
         """
         Reads in the JSON data contents of a ConfigMap object used by the application and makes it available

@@ -13,4 +13,4 @@ if __name__ != "__main__":
     adp_rest_app.logger.removeHandler(default_handler)
 
 if __name__ == '__main__':
-    adp_rest_app.run()
+    adp_rest_app.run(host=adp_rest_app.config.get("HOST"), port=adp_rest_app.config.get("PORT"))
