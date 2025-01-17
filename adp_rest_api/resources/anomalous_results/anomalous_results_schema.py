@@ -10,7 +10,6 @@ class AnomalousResultsSchema(DetectedResultsSchema):
     class Meta:
         ordered = True
         unknown = EXCLUDE
-    realtime_transition_date = fields.String(dump_only=True)
 
 
 class AnomalousResultsPaginationSchema(PaginationSchema):

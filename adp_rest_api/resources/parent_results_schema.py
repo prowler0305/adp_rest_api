@@ -1,7 +1,6 @@
 from marshmallow import Schema, fields
 from flask import current_app as adp_rest_api
 
-
 from adp_rest_api.resources.base_schemas import CommonRequestParamsSchema
 from adp_rest_api.app_helpers.custom_fields import ResponseJSON
 
@@ -19,15 +18,20 @@ class ResultsBaseSchema(CommonRequestParamsSchema, Schema):
     detection_name = fields.String()
     detection_name_regex = fields.String(load_only=True)
     expected_observation_count = fields.Integer(dump_only=True)
+    observation_count = fields.Integer(dump_only=True)
     expected_value = fields.Number(dump_only=True)
     lower_baseline = fields.Number(dump_only=True)
     lower_threshold = fields.Number(dump_only=True)
+    metric_value = fields.Integer(dump_only=True)
     upper_baseline = fields.Number(dump_only=True)
     upper_threshold = fields.Number(dump_only=True)
+    final_anomaly = fields.Boolean(dump_only=True)
     period_group_count = fields.Number(dump_only=True)
     days_in_baseline = fields.Integer(dump_only=True)
     meta_data = ResponseJSON(dump_only=True)
-    meta_data_json = ResponseJSON(dump_only=True)
+    meta_data_json = fields.String(dump_only=True)
     uscc_ci_name = fields.String(dump_only=True)
     rec_create_date = fields.String(dump_only=True)
     last_update_date = fields.String(dump_only=True)
+    published_flag = fields.Boolean(dump_only=True)
+    realtime_transition_date = fields.String(dump_only=True)

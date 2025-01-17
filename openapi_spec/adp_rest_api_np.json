@@ -1,0 +1,1327 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ADP Platform REST API",
+    "description": "Defines the endpoints that can be used to retrieve definition and anomalous result data.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://adp-sa3-nonprod-apicast-production.apps.engocp-np.uscc.com/v1",
+      "description": "API Gateway for Non Prod for developer use."
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "user_key"
+      }
+    },
+    "parameters": {
+      "apiKey": {
+        "name": "user_key",
+        "in": "query",
+        "description": "3Scale Gateway API Key",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "FinalAnomaly": {
+        "name": "final_anomaly",
+        "in": "query",
+        "description": "Use to filter results returned should only be those that have been marked as anomalous. Default to False",
+        "schema": {
+          "type": "boolean",
+          "default": false,
+          "example": false
+        }
+      },
+      "DetectionId": {
+        "name": "detection_id",
+        "in": "query",
+        "description": "Numeric Identification number.",
+        "schema": {
+          "type": "integer",
+          "example": "10379"
+        }
+      },
+      "DetectionIdRequired": {
+        "name": "detection_id",
+        "in": "query",
+        "description": "Numeric Identification number.",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "example": "10379"
+        }
+      },
+      "ConnectTypeId": {
+        "name": "conn_type_id",
+        "in": "query",
+        "description": "Numeric Identification number of a connection type definition.",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "ConnectId": {
+        "name": "conn_id",
+        "in": "query",
+        "description": "Numeric Identification number of a connection definition.",
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "ConnectIdRequired": {
+        "name": "conn_id",
+        "in": "query",
+        "description": "Numeric Identification number of a connection definition.",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "MethodTypeId": {
+        "name": "methodology_id",
+        "in": "query",
+        "description": "Numeric Identification number of a methodology type definition.",
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "MethodTypeIdRequired": {
+        "name": "methodology_id",
+        "in": "query",
+        "description": "Numeric Identification number of a methodology type definition.",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "TimeAggregation": {
+        "name": "time_aggregation",
+        "in": "query",
+        "description": "A valid choice of either 1M, 5M, QH, DY, IW, WK, MO, or YR",
+        "schema": {
+          "type": "string",
+          "example": "DY"
+        }
+      },
+      "TimeAggregationRequired": {
+        "name": "time_aggregation",
+        "in": "query",
+        "description": "A valid choice of either 1M, 5M, QH, DY, IW, WK, MO, or YR",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "DY"
+        }
+      },
+      "MeasurementStartTimeUTC": {
+        "name": "measurement_start_time_utc",
+        "in": "query",
+        "description": "A time/date string in UTC when the measurement start time was captured.",
+        "schema": {
+          "type": "string",
+          "example": "2023-03-27 19:00:00"
+        }
+      },
+      "MeasurementEndTimeUTC": {
+        "name": "measurement_end_time_utc",
+        "in": "query",
+        "description": "A time/date string in UTC when the measurement end time was captured.",
+        "schema": {
+          "type": "string",
+          "example": "2023-03-27 19:01:00"
+        }
+      },
+      "MeasurementName": {
+        "name": "measurement_name",
+        "in": "query",
+        "description": "The direct name of the internal measurement.",
+        "schema": {
+          "type": "string",
+          "example": "source_query_exec"
+        }
+      },
+      "MeasurementNameRegex": {
+        "name": "measurement_name_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to find matching measurements.",
+        "schema": {
+          "type": "string",
+          "example": "source_query_*"
+        }
+      },
+      "InstanceId": {
+        "name": "instance_id",
+        "in": "query",
+        "description": "The unique instance ID that identifies the specific measurement during a specific processing occurrence of a KPI ID.",
+        "schema": {
+          "type": "string",
+          "example": "MJPO4wjXVDtM"
+        }
+      },
+      "InstanceIdRegex": {
+        "name": "instance_id_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to find matching measurements during a specific processing occurrence of a KPI ID.",
+        "schema": {
+          "type": "string",
+          "example": "MJPO4*"
+        }
+      },
+      "KpiSubKeyRequired": {
+        "name": "kpi_subkey",
+        "in": "query",
+        "description": "The KPI IDs subkey value to further filter the results for.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "V"
+        }
+      },
+      "KpiSubKey": {
+        "name": "kpi_subkey",
+        "in": "query",
+        "description": "The KPI IDs subkey value to further filter the results for.",
+        "schema": {
+          "type": "string",
+          "example": "V"
+        }
+      },
+      "DetectionGroupRequired": {
+        "name": "detection_group",
+        "in": "query",
+        "description": "A detection group value that can even include SQL Like operator syntax to further filter the results.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "GAATLA01-BORDER-03"
+        }
+      },
+      "DetectionGroup": {
+        "name": "detection_group",
+        "in": "query",
+        "description": "A detection group value that can even include SQL Like operator syntax to further filter the results.",
+        "schema": {
+          "type": "string",
+          "example": "Sali%"
+        }
+      },
+      "DetectionGroupRegex": {
+        "name": "detection_group_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Sal.+"
+        }
+      },
+      "DetectionName": {
+        "name": "detection_name",
+        "in": "query",
+        "description": "The Detection Definitions configured name to further filter the results for. This can be a specific name or can use database LIKE statement syntax (i.e. Test Bayesnet%)",
+        "schema": {
+          "type": "string",
+          "example": "Test Bayesnet%"
+        }
+      },
+      "DetectionNameRegex": {
+        "name": "detection_name_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Test Bayesnet.\\d+"
+        }
+      },
+      "ResultsStartTimeUTCRequired": {
+        "name": "start_time",
+        "in": "query",
+        "description": "A time/date string in UTC.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "2023-03-27 19:00:00"
+        }
+      },
+      "ResultsEndTimeUTCRequired": {
+        "name": "end_time",
+        "in": "query",
+        "description": "A time/date string in UTC.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "2023-03-27 19:01:00"
+        }
+      },
+      "KpiLabel": {
+        "name": "kpi_label",
+        "in": "query",
+        "description": "A KPI IDs label to filter on.",
+        "schema": {
+          "type": "string",
+          "example": "Route Table Size"
+        }
+      },
+      "KpiLabelRegex": {
+        "name": "kpi_label_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Route * Size"
+        }
+      },
+      "KpiUnitLabel": {
+        "name": "kpi_unit_label",
+        "in": "query",
+        "description": "The KPI IDs unit label to filter on.",
+        "schema": {
+          "type": "string",
+          "example": "Count"
+        }
+      },
+      "KpiUnitLabelRegex": {
+        "name": "kpi_unit_label_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Cou*"
+        }
+      },
+      "KpiTimeAggRegex": {
+        "name": "kpi_time_agg_json_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results. Typically used to match on a specific time aggregation key in the JSON (e.g. \"5M).\n **Note: Double quoting the key needed will improve the accuracy of the match.**",
+        "schema": {
+          "type": "string",
+          "example": "\"5M"
+        }
+      },
+      "KpiParametersRegex": {
+        "name": "kpi_parameters_json_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results. Typically used to match on a specific KPI Parameters key in the JSON (e.g. \"P_FILTER_STRING).\n **Note: Double quoting the key needed will improve the accuracy of the match.**",
+        "schema": {
+          "type": "string",
+          "example": "\"P_FILTER_STRING"
+        }
+      },
+      "KpiStatus": {
+        "name": "kpi_status",
+        "in": "query",
+        "description": "A valid KPI Status of which to filter results.",
+        "schema": {
+          "type": "string",
+          "example": "SMA-Proposed"
+        }
+      },
+      "KpiStatusRequired": {
+        "name": "kpi_status",
+        "in": "query",
+        "required": true,
+        "description": "A valid KPI Status of which to filter results.",
+        "schema": {
+          "type": "string",
+          "example": "SMA-Proposed"
+        }
+      },
+      "CIName": {
+        "name": "uscc_ci_name",
+        "in": "query",
+        "description": "The USCC CI name assigned to the KPI ID.",
+        "schema": {
+          "type": "string",
+          "example": "GAATLA01-BORDER-03"
+        }
+      },
+      "CINameRegex": {
+        "name": "uscc_ci_name_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "GAATLA01*"
+        }
+      },
+      "KpiCategory": {
+        "name": "kpi_category",
+        "in": "query",
+        "description": "The category a KPI ID was configured with.",
+        "schema": {
+          "type": "string",
+          "example": "SMA NOKIA BORDER P ROUTER"
+        }
+      },
+      "KpiCategoryRegex": {
+        "name": "kpi_category_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "SMA NOKIA*"
+        }
+      },
+      "DateTimeRequired": {
+        "name": "date_time",
+        "in": "query",
+        "description": "The utc timestamp of the capture KPI ID to further filter the results for.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "2023-03-24 01:35:00"
+        }
+      },
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "description": "Page to start from when returning data.",
+        "schema": {
+          "type": "integer",
+          "example": "1"
+        }
+      },
+      "PerPage": {
+        "name": "per_page",
+        "in": "query",
+        "description": "Indicate how many results per page to be returned. Defaults to 20, can be increased up to the Platform APIs Max setting.",
+        "schema": {
+          "type": "integer",
+          "example": "100"
+        }
+      }
+    },
+    "responses": {
+      "noContent": {
+        "description": "No content found."
+      },
+      "notFound": {
+        "description": "The specified resource was not found"
+      },
+      "unauthorized": {
+        "description": "API key is missing or invalid",
+        "headers": {
+          "WWW_Authenticate": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "unexpectedError": {
+        "description": "Unexpected Error"
+      },
+      "badRequest": {
+        "description": "Bad Request due to missing and/or invalid parameters.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {"$ref": "#/components/schemas/badRequest"},
+                {"$ref": "#/components/schemas/badRequestCustom"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "errorPlain": {
+        "type": "string"
+      },
+      "badRequest": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "object",
+            "properties": {
+              "<request-parameter-name>": {
+                "type": "string"
+              }
+            },
+            "example": {
+              "detection_id": "Missing required parameter in the query string"
+            }
+          }
+        }
+      },
+      "badRequestCustom": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "extra_info": {
+            "type": "object"
+          }
+        }
+      },
+      "AdpDefinitionSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmailAddrSchema"
+          }
+        ],
+        "type": "object",
+        "properties":
+        {
+          "detection_id": {
+            "type": "integer"
+          },
+          "kpi_name": {
+            "type": "string"
+          },
+          "kpi_status": {
+            "type": "string"
+          },
+          "kpi_parameters_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "kpi_time_agg_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "kpi_unit_label": {
+            "type": "string"
+          },
+          "kpi_methodology_id": {
+            "type": "integer"
+          },
+          "conn_id": {
+            "type": "integer"
+          },
+          "kpi_notes": {
+            "type": "string"
+          },
+          "kpi_conn_settings_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "rec_create_date": {
+            "type": "string"
+          },
+          "last_update_date": {
+            "type": "string"
+          },
+          "methodology_type_detail": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MethodologyTypeSchema"
+            }
+          },
+          "connection_def": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ConnectionDefSchema"
+            }
+          }
+        }
+      },
+      "AdpDefinitionPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items":
+            {
+              "$ref": "#/components/schemas/AdpDefinitionSchema"
+            }
+          },
+          "time_formatter": {
+            "type": "string"
+          }
+        }
+      },
+      "MethodologyTypeSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmailAddrSchema"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "methodology_id": {
+            "type": "integer"
+          },
+          "methodology_name": {
+            "type": "string"
+          },
+          "kpi_type": {
+            "type": "string"
+          },
+          "methodology_status": {
+            "type": "string"
+          },
+          "methodology_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "methodology_notes": {
+            "type": "string"
+          },
+          "rec_create_date": {
+            "type": "string"
+          },
+          "last_update_date": {
+            "type": "string"
+          }
+        }
+      },
+      "ConnectionDefSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmailAddrSchema"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "conn_id": {
+            "type": "integer"
+          },
+          "connection_name": {
+            "type": "string"
+          },
+          "conn_type_id": {
+            "type": "integer"
+          },
+          "conn_status": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "realm": {
+            "type": "string"
+          },
+          "fqdn": {
+            "type": "string"
+          },
+          "topiclist": {
+            "type": "string"
+          },
+          "connection_parameters_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "connection_notes": {
+            "type": "string"
+          },
+          "conn_settings_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "rec_create_date": {
+            "type": "string"
+          },
+          "last_update_date": {
+            "type": "string"
+          },
+          "connection_type": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ConnectionTypeSchema"
+            }
+          }
+        }
+      },
+      "ConnectionTypeSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmailAddrSchema"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "conn_type_id": {
+            "type": "integer"
+          },
+          "conn_type_name": {
+            "type": "string"
+          },
+          "conn_type_status": {
+            "type": "string"
+          },
+          "driver": {
+            "type": "string"
+          },
+          "url_template": {
+            "type": "string"
+          },
+          "conn_variable_list": {
+            "type": "string"
+          },
+          "conn_type_parameters_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "conn_type_notes": {
+            "type": "string"
+          },
+          "rec_create_date": {
+            "type": "string"
+          },
+          "last_update_date": {
+            "type": "string"
+          }
+        }
+      },
+      "EmailAddrSchema": {
+        "type": "object",
+        "properties": {
+          "owner_email_addr": {
+            "type": "string"
+          },
+          "supported_by_email_addr": {
+            "type": "string"
+          },
+          "runerr_alert_email_addr": {
+            "type": "string"
+          },
+          "update_by_email_addr": {
+            "type": "string"
+          }
+        }
+      },
+      "MeasurementSchema": {
+        "type": "object",
+        "properties": {
+          "kpi_id": {
+            "type": "integer"
+          },
+          "time_aggregation": {
+            "type": "string"
+          },
+          "instance_id": {
+            "type": "string"
+          },
+          "measurement_time": {
+            "type": "string"
+          },
+          "measurement_name": {
+            "type": "string"
+          },
+          "measurement_value": {
+            "type": "integer"
+          },
+          "measurement_type": {
+            "type": "string"
+          },
+          "last_run_utc": {
+            "type": "string"
+          }
+        }
+      },
+      "AnomalousResultsMVPSchema": {
+        "type": "object",
+        "properties": {
+          "detection_id": {
+            "type": "integer"
+          },
+          "time_aggregation": {
+            "type": "string"
+          },
+          "detection_group": {
+            "type": "string"
+          },
+          "date_time_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detection_period_group": {
+            "type": "string"
+          },
+          "date_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detection_name": {
+            "type": "string"
+          },
+          "expected_observation_count": {
+            "type": "integer"
+          },
+          "expected_value": {
+            "type": "number",
+            "format": "float"
+          },
+          "lower_threshold": {
+            "type": "number",
+            "format": "float"
+          },
+          "upper_threshold": {
+            "type": "number",
+            "format": "float"
+          },
+          "period_group_count": {
+            "type": "number",
+            "format": "float"
+          },
+          "days_in_baseline": {
+            "type": "integer"
+          },
+          "meta_data": {
+            "type": "string",
+            "description":"A json serialized string"
+          },
+          "rec_create_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date/Time string in iso8601 format"
+          },
+          "final_anomaly": {
+            "type": "boolean"
+          },
+          "metric_value": {
+            "type": "number"
+          },
+          "observation_count": {
+            "type": "integer"
+          },
+          "published_flag": {
+            "type": "boolean"
+          },
+          "uscc_ci_name": {
+            "type": "string"
+          }
+        }
+      },
+      "AnomalousResultsSchema": {
+        "type": "object",
+        "properties": {
+          "detection_id": {
+            "type": "integer"
+          },
+          "time_aggregation": {
+            "type": "string"
+          },
+          "detection_group": {
+            "type": "string"
+          },
+          "date_time_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detection_period_group": {
+            "type": "string"
+          },
+          "date_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detection_name": {
+            "type": "string"
+          },
+          "expected_observation_count": {
+            "type": "integer"
+          },
+          "expected_value": {
+            "type": "number",
+            "format": "float"
+          },
+          "lower_threshold": {
+            "type": "number",
+            "format": "float"
+          },
+          "upper_threshold": {
+            "type": "number",
+            "format": "float"
+          },
+          "period_group_count": {
+            "type": "number",
+            "format": "float"
+          },
+          "days_in_baseline": {
+            "type": "integer"
+          },
+          "meta_data_json": {
+            "type": "string",
+            "description":"A json serialized string"
+          },
+          "uscc_ci_name": {
+            "type": "string"
+          },
+          "rec_create_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date/Time string in iso8601 format"
+          },
+          "final_anomaly": {
+            "type": "boolean"
+          },
+          "metric_value": {
+            "type": "number"
+          },
+          "observation_count": {
+            "type": "integer"
+          },
+          "published_flag": {
+            "type": "boolean"
+          },
+          "realtime_transition_date": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PaginationSchema": {
+        "type": "object",
+        "properties": {
+          "has_next": {
+            "type": "boolean"
+          },
+          "has_prev": {
+            "type": "boolean"
+          },
+          "next_num": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "prev_num": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      },
+      "MeasurementPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items":
+            {
+              "$ref": "#/components/schemas/MeasurementSchema"
+            }
+          },
+          "time_formatter": {
+            "type": "string"
+          }
+        }
+      },
+      "AnomalousResultsMVPPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items":
+            {
+              "$ref": "#/components/schemas/AnomalousResultsMVPSchema"
+            }
+          }
+        }
+      },
+      "AnomalousResultsPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items":
+            {
+              "$ref": "#/components/schemas/AnomalousResultsSchema"
+            }
+          }
+        }
+      },
+      "PartitionPolicySchema": {
+        "properties": {
+          "partition_policy_id": {
+            "type": "integer"
+          },
+          "schema_name": {
+            "type": "string"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "partition_name": {
+            "type": "string"
+          },
+          "partition_column_name": {
+            "type": "string"
+          },
+          "partition_name_template": {
+            "type": "string"
+          },
+          "partition_date_format": {
+            "type": "string"
+          },
+          "subpartition_column_name": {
+            "type": "string"
+          },
+          "subpartition_name_template": {
+            "type": "string"
+          },
+          "subpartition_date_format": {
+            "type": "string"
+          },
+          "extension_unit": {
+            "type": "string"
+          },
+          "extension_size": {
+            "type": "integer"
+          },
+          "extension_quantity": {
+            "type": "integer"
+          },
+          "retention_unit": {
+            "type": "string"
+          },
+          "retention_quantity": {
+            "type": "integer"
+          },
+          "partition_db_date_trunc_format": {
+            "type": "string"
+          },
+          "partition_strategy": {
+            "type": "string"
+          },
+          "subpartition_db_date_trunc_format": {
+            "type": "string"
+          },
+          "subpartition_strategy": {
+            "type": "string"
+          },
+          "update_by_email_addr": {
+            "type": "string"
+          },
+          "rec_create_date": {
+            "type": "string",
+            "description": "Date/Time string in iso8601 format"
+          },
+          "last_update_date": {
+            "type": "string",
+            "description": "Date/Time string in iso8601 format"
+          }
+        }
+      },
+      "KpiStatusSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmailAddrSchema"
+          }
+        ],
+        "properties": {
+          "kpi_status": {
+            "type": "string"
+          },
+          "scheduling_parameters_json": {
+            "type": "object",
+            "description":"A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "status_parameters_json": {
+            "type": "object",
+            "description":"A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "roles_json":{
+            "type": "object",
+            "description":"A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "data_quality_parameters_json": {
+            "type": "object",
+            "description":"A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "promotion_parameters_json": {
+            "type": "object",
+            "description":"A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "status_is_protected": {
+            "type": "boolean"
+          },
+          "rec_create_date": {
+            "type": "string",
+            "description": "Date/Time string in iso8601 format"
+          },
+          "last_update_date": {
+            "type": "string",
+            "description": "Date/Time string in iso8601 format"
+          }
+        }
+      },
+      "AdpDefinitionDataReturned": {
+        "type": "object",
+        "description": "List of KPI Definition(s) with all their associated data.",
+        "properties": {
+          "kpi_definitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdpDefinitionPaginationSchema"
+            }
+          }
+        }
+      },
+      "ConnectionTypeDefinitionDataReturned": {
+        "type": "object",
+        "description": "List of Connection Type Definition(s) data.",
+        "properties": {
+          "connection_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConnectionTypeSchema"
+            }
+          }
+        }
+      },
+      "ConnectionDefinitionDataReturned": {
+        "type": "object",
+        "description": "List of Connection Definition(s) data.",
+        "properties": {
+          "connection_definitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConnectionDefSchema"
+            }
+          }
+        }
+      },
+      "MethodologyTypeDefinitionDataReturned": {
+        "type": "object",
+        "description": "List of Methodology Type Definition(s) data.",
+        "properties": {
+          "methodology_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MethodologyTypeSchema"
+            }
+          }
+        }
+      },
+      "MeasurementDataReturned": {
+        "type": "object",
+        "description": "List of Measurement data.",
+        "properties": {
+          "kpi_measurements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeasurementPaginationSchema"
+            }
+          }
+        }
+      },
+      "PartitionPoliciesDataReturned": {
+        "type": "object",
+        "description": "List of Partition Policy data.",
+        "properties": {
+          "partition_policies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartitionPolicySchema"
+            }
+          }
+        }
+      },
+      "PartitionPolicyDataReturned": {
+        "type": "object",
+        "description": "List of Partition Policy data.",
+        "properties": {
+          "partition_policy": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartitionPolicySchema"
+            }
+          }
+        }
+      },
+      "DetectedResultsMvpDataReturned": {
+        "type": "object",
+        "description": "List of Anomalous Result Data from the MVP Platform.",
+        "properties": {
+          "kpi_results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnomalousResultsMVPPaginationSchema"
+            }
+          }
+        }
+      },
+      "DetectedResultsDataReturned": {
+        "type": "object",
+        "description": "List of Anomalous Result Data.",
+        "properties": {
+          "kpi_results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnomalousResultsPaginationSchema"
+            }
+          }
+        }
+      },
+      "StatusDataReturned": {
+        "type": "object",
+        "description": "List of KPI Status data.",
+        "properties": {
+          "kpi_status": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KpiStatusSchema"
+            }
+          }
+        }
+      },
+      "StatusesDataReturned": {
+        "type": "object",
+        "description": "List of KPI Status data.",
+        "properties": {
+          "kpi_statuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KpiStatusSchema"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {"ApiKeyAuth": []}
+  ],
+  "paths": {
+    "/results": {
+      "get": {
+        "tags": ["Anomalous Results from ADP MVP (For RCA tool Only)"],
+        "operationId": "get_mvp_results",
+        "description": "Backwards Compatibility for retrieving all anomalous results that match the given filter criteria that were produced by the ADP MVP",
+        "parameters": [
+          {"$ref": "#/components/parameters/DetectionIdRequired"},
+          {"$ref": "#/components/parameters/ResultsStartTimeUTCRequired"},
+          {"$ref": "#/components/parameters/ResultsEndTimeUTCRequired"},
+          {"$ref": "#/components/parameters/DetectionGroup"},
+          {"$ref": "#/components/parameters/DetectionGroupRegex"},
+          {"$ref": "#/components/parameters/DetectionName"},
+          {"$ref": "#/components/parameters/DetectionNameRegex"},
+          {"$ref": "#/components/parameters/FinalAnomaly"},
+          {"$ref": "#/components/parameters/Page"},
+          {"$ref": "#/components/parameters/PerPage"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Anomalous Result Data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnomalousResultsMVPPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/anomalous/results": {
+      "get": {
+        "tags": ["Anomalous Results"],
+        "operationId": "get_results",
+        "description": "Retrieve all anomalous results that match the given filter criteria.",
+        "parameters": [
+          {"$ref": "#/components/parameters/DetectionIdRequired"},
+          {"$ref": "#/components/parameters/ResultsStartTimeUTCRequired"},
+          {"$ref": "#/components/parameters/ResultsEndTimeUTCRequired"},
+          {"$ref": "#/components/parameters/DetectionGroup"},
+          {"$ref": "#/components/parameters/DetectionGroupRegex"},
+          {"$ref": "#/components/parameters/DetectionName"},
+          {"$ref": "#/components/parameters/DetectionNameRegex"},
+          {"$ref": "#/components/parameters/FinalAnomaly"},
+          {"$ref": "#/components/parameters/Page"},
+          {"$ref": "#/components/parameters/PerPage"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Anomalous Result Data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnomalousResultsPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    }
+  }
+}
