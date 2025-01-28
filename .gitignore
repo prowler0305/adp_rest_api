@@ -179,3 +179,4 @@ cython_debug/
 # get used for local machine execution of the application. This can be anything from application configuration files to
 # data generation modules.
 local_dev
+http-client/http-client.private.env.json
