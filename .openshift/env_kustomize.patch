@@ -3,12 +3,6 @@
   value:
   - name: app_env
     value: ${APP_ENV}
-  - name: db_host
-    value: ${POSTGRES_HOST}
-  - name: db_port
-    value: ${POSTGRES_PORT}
-  - name: db_name
-    value: ${DATABASE_NAME}
 
 - op: add
   path: /objects/0/spec/template/spec/containers/0/envFrom
@@ -21,24 +15,4 @@
   value:
     description: Flask application environment configuration settings. (i.e. config.QaConfig)
     name: APP_ENV
-    required: true
-- op: add
-  path: /parameters/-
-  value:
-    description: Host or URL name of the POSTGRES service instance the database is
-      located on.
-    name: POSTGRES_HOST
-    required: true
-- op: add
-  path: /parameters/-
-  value:
-    description: Port number of the above specified HOST.
-    name: POSTGRES_PORT
-    required: true
-- op: add
-  path: /parameters/-
-  value:
-    description: Name of the database this deployment should use for internal
-      data. (Database must already exist)
-    name: DATABASE_NAME
     required: true

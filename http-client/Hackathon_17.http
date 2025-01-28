@@ -1,0 +1,47 @@
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2130&start_time=2023-11-29%2000:00:00&end_time=2023-12-05%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json
+
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2135&start_time=2023-11-29%2000:00:00&end_time=2024-08-22%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json
+
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2140&start_time=2023-11-29%2000:00:00&end_time=2024-08-22%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json
+
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2145&start_time=2023-11-29%2000:00:00&end_time=2024-08-22%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json
+
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2150&start_time=2023-11-29%2000:00:00&end_time=2024-08-22%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json
+
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2155&start_time=2023-11-29%2000:00:00&end_time=2024-08-22%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json
+
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2160&start_time=2023-11-29%2000:00:00&end_time=2024-08-22%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json
+
+###
+# Get request for Hackathon 17 with sorting in descending order. Per_page is increased due to the filter
+# parameters used to retrieve all data to see if in proper order.
+GET {{host}}/results?detection_id=2165&start_time=2023-11-29%2000:00:00&end_time=2024-08-22%2000:00:00&per_page=5000&sort_descending=True
+Accept: application/json

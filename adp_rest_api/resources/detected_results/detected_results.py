@@ -1,11 +1,11 @@
 import json
-
 from flask import Response, jsonify, current_app as adp_rest_api, request
 from flask_restful import Resource
 from sqlalchemy import desc
 
-from adp_rest_api.models import db, AdpDetectedResults
-from adp_rest_api.resources.detected_results.schemas.detected_results import DetectedResultsSchema, PaginationSchema
+from adp_rest_api.database_utils.database_reflection import AdpDetectedResults
+from adp_rest_api.models import db
+from adp_rest_api.resources.detected_results.schemas.detected_results import DetectedResultsSchema, DetectedResultsPaginationSchema
 
 
 class DetectedResults(Resource):
@@ -45,5 +45,5 @@ class DetectedResults(Resource):
             else:
                 baked_query = baked_query.filter(*query_filters).order_by(AdpDetectedResults.date_time_utc)
 
-        detection_results = baked_query.paginate()
-        return jsonify(PaginationSchema().dump(detection_results))
+        detection_results = baked_query.paginate(max_per_page=adp_rest_api.config.get("MAX_PER_PAGE_CAP"))
+        return jsonify(DetectedResultsPaginationSchema().dump(detection_results))

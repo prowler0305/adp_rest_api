@@ -1,17 +1,4 @@
-from marshmallow import Schema, fields, post_dump
-import json
-
-
-class RequestPathParamsSchema(Schema):
-    pass
-
-
-class RequestBodyParamsSchema(Schema):
-    pass
-
-
-class RequestQueryParamsSchema(Schema):
-    pass
+from marshmallow import Schema, fields, post_dump, INCLUDE
 
 
 class CommonRequestParamsSchema(object):
@@ -61,60 +48,15 @@ class BaseSchema(Schema):
         return {key: data}
 
 
-class ResponseJSON(fields.Field):
-    """
-    This class is intended to provide a mechanism to convert data that has been stored with json.dumps back into a dictionary when retrieved via rest api.
-    """
-    # def __init__(self, indent = None, **kwargs) -> None:
-    #     super().__init__(**kwargs)
-    #     # Allow this to be None. It may be set later in the ``_serialize``
-    #     # or ``_deserialize`` methods. This allows a Schema to dynamically set the
-    #     # indent, e.g. from a Meta option
-    #     self.indent = indent
-
-    # def _deserialize(self, value, attr, data, **kwargs):
-    #     """
-    #     _deserialize is called on marshmallow load side (input information from request)
-    #     For now this implementation if called assumes that the JSON type object is already a dictionary
-    #     and needs to be made into a pretty string. (mostly pointless but included for possible future use? maybe
-    #     relevant for "post" endpoints where the input string can be coerced with specific indent values)
-    #     :param value: contains the value to be deserialized
-    #     :param attr: The attribute or key on the data object to be serialized
-    #     :param data: The raw input data.
-    #     :param kwargs:
-    #     :return:
-    #     """
-    #     if value:
-    #         if isinstance(value, dict):
-    #             try:
-    #                 return json.dumps(value, indent=self.indent)
-    #             except ValueError:
-    #                 return None
-    #         elif isinstance(value, str):
-    #             try:
-    #                 return json.dumps(json.loads(value), indent=self.indent)
-    #             except ValueError:
-    #                 return value
-    #         return value
-    #     return None
-
-    def _serialize(self, value, attr, obj, **kwargs):
-        """
-        _serialize is called for the "dump" side in the rest api framework. Unlike the typical usage pattern of a
-        serialize method that would dump a Python dictionary to a JSON formatted string, this method does the opposite
-        due to the fact that the FLASK framework via the jsonify() method used to dump a response payload to a JSON
-        formatted string in order to create a RESPONSE object would end up double serializing the JSON string. Making it
-        difficult for the receiving client to be able to take that fields value and deserialize it on their end if needed.
-
-        :param value: contains the raw data from the table
-        :param attr: The attribute or key on the obj object to be serialized
-        :param obj: contains the object that value was pulled from
-        :param kwargs:
-        :return:
-        """
-        if value:
-            try:
-                return json.loads(value)
-            except ValueError:
-                return value
-        return None
+class PaginationSchema(Schema):
+    class Meta:
+        ordered = True
+        unknown = INCLUDE
+    has_next = fields.Boolean(dump_only=True)
+    has_prev = fields.Boolean(dump_only=True)
+    next_num = fields.Integer(dump_only=True)
+    page = fields.Integer(dump_only=True)
+    pages = fields.Integer(dump_only=True)
+    per_page = fields.Integer(dump_only=True)
+    prev_num = fields.Integer(dump_only=True)
+    total = fields.Integer(dump_only=True)

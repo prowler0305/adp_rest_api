@@ -1,0 +1,15 @@
+###
+# GET request for Baseline Result data that produces a 400 Bad Request due to missing parameters
+GET {{host}}/results/baseline
+Accept: application/json
+
+###
+# GET request for Baseline Result data
+GET {{host}}/results/baseline?detection_id=1155&start_time=2023-12-27%2018:00:00&end_time=2023-12-27%2021:00:00.00
+Accept: application/json
+
+###
+# GET request for Baseline Result data with sort descending
+GET {{host}}/results/baseline?detection_id=1155&start_time=2023-12-27%2018:00:00&end_time=2023-12-27%2021:00:00.00&sord_descending=True
+Accept: application/json
+
