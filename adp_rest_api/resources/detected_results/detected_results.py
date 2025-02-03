@@ -5,6 +5,7 @@ from sqlalchemy import desc
 
 from adp_rest_api.database_utils.database_reflection import AdpDetectedResults
 from adp_rest_api.models import db
+from adp_rest_api.resources.base_schemas import CommonRequestParamsSchema
 from adp_rest_api.resources.detected_results.schemas.detected_results import DetectedResultsSchema, DetectedResultsPaginationSchema
 
 
@@ -25,21 +26,21 @@ class DetectedResults(Resource):
         baked_query = db.session.query(AdpDetectedResults)
         if len(request_params) > 0:
             query_filters = list()
-            for k, v in request_params.items():
-                if k in ["verbose", "internal_only", "sort_descending"]:
+            for input_arg_name, input_arg_value in request_params.items():
+                if input_arg_name in dir(CommonRequestParamsSchema):
                     continue
-                elif k == 'start_time':
-                    query_filters.append(AdpDetectedResults.date_time_utc >= v)
-                elif k == 'end_time':
-                    query_filters.append(AdpDetectedResults.date_time_utc <= v)
-                elif '_regex' in k:
-                    query_filters.append(getattr(AdpDetectedResults, k.replace("_regex", "")).regexp_match(pattern=v, flags="i"))
-                elif k in ["detection_group", "detection_name"]:
-                    query_filters.append(getattr(AdpDetectedResults, k).ilike(v))
-                elif k == 'anomalies_only':
+                elif input_arg_name == 'start_time':
+                    query_filters.append(AdpDetectedResults.date_time_utc >= input_arg_value)
+                elif input_arg_name == 'end_time':
+                    query_filters.append(AdpDetectedResults.date_time_utc <= input_arg_value)
+                elif '_regex' in input_arg_name:
+                    query_filters.append(getattr(AdpDetectedResults, input_arg_name.replace("_regex", "")).regexp_match(pattern=input_arg_value, flags="i"))
+                elif input_arg_name in ["detection_group", "detection_name"]:
+                    query_filters.append(getattr(AdpDetectedResults, input_arg_name).ilike(input_arg_value))
+                elif input_arg_name == 'anomalies_only':
                     query_filters.append(getattr(AdpDetectedResults, "final_anomaly") == 1)
                 else:
-                    query_filters.append(getattr(AdpDetectedResults, k) == v)
+                    query_filters.append(getattr(AdpDetectedResults, input_arg_name) == input_arg_value)
             if request_params.get("sort_descending"):
                 baked_query = baked_query.filter(*query_filters).order_by(desc(AdpDetectedResults.date_time_utc))
             else:
