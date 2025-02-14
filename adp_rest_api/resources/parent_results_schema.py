@@ -35,3 +35,4 @@ class ResultsBaseSchema(CommonRequestParamsSchema, Schema):
     last_update_date = fields.String(dump_only=True)
     published_flag = fields.Boolean(dump_only=True)
     realtime_transition_date = fields.String(dump_only=True)
+    baseline_transition_date = fields.String(dump_only=True)

@@ -29,40 +29,51 @@ class BaseConfig:
 
 
 class LocalConfig(BaseConfig):
-    PORT = int(os.environ.get("PORT", 5000))
+    PORT = int(os.environ.get("PORT", 5003))
     HOST = os.environ.get("HOST") or "localhost"
     PREFERRED_URL_SCHEME = "http"
     SQLALCHEMY_ECHO = False
     USE_RELOADER = True
+    CONFIG_SERVICE_API = f"{os.environ.get('config_service_api', 'http://localhost:5000')}/api/v1"
     REALTIME_SERVICE_API = f"{os.environ.get('realtime_service_api', 'http://localhost:5002')}/api/v1"
+    BASELINE_SERVICE_API = f"{os.environ.get('baseline_service_api', 'http://localhost:5001')}/api/v1"
 
 
 class DevelopmentConfig(BaseConfig):
     PORT = int(os.environ.get("PORT", 8080))
     HOST = os.environ.get("HOST", "0.0.0.0")
     REALTIME_SERVICE_API = f"{os.environ.get('realtime_service_api', 'http://adp-realtime-service.sa1038-dev.svc.cluster.local:8080')}/api/v1"
+    BASELINE_SERVICE_API = f"{os.environ.get('baseline_service_api', 'http://adp-baseline-service.sa1037-dev.svc.cluster.local:8080')}/api/v1"
+    CONFIG_SERVICE_API = f"{os.environ.get('config_service_api', 'http://adp-config-service.sa1036-dev.svc.cluster.local:8080')}/api/v1"
 
 
 class QaConfig(BaseConfig):
     PORT = int(os.environ.get("PORT", 8080))
     HOST = os.environ.get("HOST", "0.0.0.0")
     REALTIME_SERVICE_API = f"{os.environ.get('realtime_service_api', 'http://adp-realtime-service.sa1038-qa.svc.cluster.local:8080')}/api/v1"
+    BASELINE_SERVICE_API = f"{os.environ.get('baseline_service_api', 'http://adp-baseline-service.sa1037-qa.svc.cluster.local:8080')}/api/v1"
+    CONFIG_SERVICE_API = f"{os.environ.get('config_service_api', 'http://adp-config-service.sa1036-qa.svc.cluster.local:8080')}/api/v1"
 
 
 class UatConfig(BaseConfig):
     PORT = int(os.environ.get('PORT', 8080))
     HOST = os.environ.get('HOST') or '0.0.0.0'
     REALTIME_SERVICE_API = f"{os.environ.get('realtime_service_api', 'http://adp-realtime-service.sa1038-uat.svc.cluster.local:8080')}/api/v1"
+    BASELINE_SERVICE_API = f"{os.environ.get('baseline_service_api', 'http://adp-baseline-service.sa1037-uat.svc.cluster.local:8080')}/api/v1"
+    CONFIG_SERVICE_API = f"{os.environ.get('config_service_api', 'http://adp-config-service.sa1036-uat.svc.cluster.local:8080')}/api/v1"
 
 
 class StgConfig(BaseConfig):
     PORT = int(os.environ.get("PORT", 8080))
     HOST = os.environ.get("HOST", "0.0.0.0")
     REALTIME_SERVICE_API = f"{os.environ.get('realtime_service_api', 'http://adp-realtime-service.sa1038-stg.svc.cluster.local:8080')}/api/v1"
+    BASELINE_SERVICE_API = f"{os.environ.get('baseline_service_api', 'http://adp-baseline-service.sa1037-stg.svc.cluster.local:8080')}/api/v1"
+    CONFIG_SERVICE_API = f"{os.environ.get('config_service_api', 'http://adp-config-service.sa1036-stg.svc.cluster.local:8080')}/api/v1"
 
 
 class ProductionConfig(BaseConfig):
     PORT = int(os.environ.get("PORT", 8080))
     HOST = os.environ.get("HOST", "0.0.0.0")
-    REALTIME_SERVICE_API = os.environ.get("realtime_service_api",
-                                          f"http://adp-realtime-service.sa1038-prod.svc.cluster.local:8080/api/v1")
+    REALTIME_SERVICE_API = f"{os.environ.get('realtime_service_api', 'http://adp-realtime-service.sa1038-prod.svc.cluster.local:8080')}/api/v1"
+    BASELINE_SERVICE_API = f"{os.environ.get('baseline_service_api', 'http://adp-baseline-service.sa1037-prod.svc.cluster.local:8080')}/api/v1"
+    CONFIG_SERVICE_API = f"{os.environ.get('config_service_api', 'http://adp-config-service.sa1036-prod.svc.cluster.local:8080')}/api/v1"

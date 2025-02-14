@@ -1,14 +1,19 @@
 ###
-# Get request for Detection Definition that produces a 400 due to missing required parameter(s)
+# Get request for Detection Definition that produces a 404 on purpose due to no matching url rule.
 GET {{host}}/detection
 Accept: application/json
 
 ###
-# Get request for a single Detection Definition using a primary key asking for verbose output.
-GET {{host}}/detection?detection_id=2&verbose=True
+# Get request for a single Detection Definition using a primary key.
+GET {{host}}/detection/2
 Accept: application/json
 
 ###
-# Get request for a single Detection Definition using a primary key with just the definition output.
-GET {{host}}/detection?detection_id=2
+# Get request for a single Detection Definition using a primary key that doesn't exist.
+GET {{host}}/detection/999
+Accept: application/json
+
+###
+# Get request for a multiple Detection Definitions using multiple primary key.
+GET {{host}}/detections?detection_id=2,61,64,23,22,90
 Accept: application/json

@@ -1,0 +1,10 @@
+###
+# Get request for Connection Type that produces a 404 due to missing required parameter doesn't match any defined URL rule
+GET {{host}}/partition_policies
+Accept: application/json
+
+###
+# Get request for a single Connection Type using a primary key.
+GET {{host}}/connection/22
+Accept: application/json
+

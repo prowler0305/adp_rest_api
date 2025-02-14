@@ -1,18 +1,14 @@
 from marshmallow import Schema, EXCLUDE, fields
 from marshmallow.validate import OneOf
 
-from adp_rest_api.resources.base_schemas import PaginationSchema, CommonRequestParamsSchema
+from adp_rest_api.resources.base_schemas import PaginationSchema
+from adp_rest_api.resources.parent_results_schema import ResultsBaseSchema
 
 
-class BaselineResultsSchemaBase(CommonRequestParamsSchema, Schema):
+class BaselineResultSchema(ResultsBaseSchema):
     class Meta:
         ordered = True
-        unknown = EXCLUDE
-    baseline_transition_date = fields.DateTime(format='%Y-%m-%d %H:%M:%S', dump_only=True)
-
-
-class BaselineResultSchema(BaselineResultsSchemaBase):
-    pass
+    unknown = EXCLUDE
 
 
 class BaselineResultsPaginationSchema(PaginationSchema):

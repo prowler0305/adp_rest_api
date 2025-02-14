@@ -1,19 +1,27 @@
+from collections import namedtuple
+
 from flask_restful import Resource
 from flask import current_app as adp_api, Response, request, jsonify
+
+from adp_rest_api.decorators import conditional_marshal
+from adp_rest_api.resources.errors import InternalServerError
 from adp_rest_api.resources.methodology_type.schemas.methodology_type import SingleMethodologyTypeSchema, MethodologyTypesPaginationSchema
+from adp_rest_api.services.api_service import ApiServices
 
 
-class MethodologyType(Resource):
-    """
-    Contains methods around the CRUD operations with the adp_methodology_type table.
-    """
+class SingleMethodologyType(Resource):
     def __init__(self):
-        pass
+        self.api_service = ApiServices()
 
-    def get(self) -> Response:
+    @conditional_marshal(return_schema=MethodologyTypesPaginationSchema())
+    def get(self, runtype: str, methodology_id: int) -> namedtuple:
         """
-        Retrieve the methodology_type identified by the primary key (methodology_id.
-        :return: JSON object of fields
+        Retrieve the methodology_type identified by the primary key (methodology_id).
+        :return: Response object with all allowed mapped fields by the output schema.
         """
-        return jsonify(dict(message="MethodologyType called successfully"))
-
+        input_params = SingleMethodologyTypeSchema().load(request.view_args)
+        methodology_result = self.api_service.get_data(
+            url=f"{adp_api.config.get('CONFIG_SERVICE_API')}/{input_params.get('runtype')}_methodology/{input_params.get('methodology_id')}")
+        if not methodology_result.return_code and methodology_result.api_resp is None:
+            raise InternalServerError
+        return methodology_result

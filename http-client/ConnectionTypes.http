@@ -1,0 +1,19 @@
+###
+# Get request for Connection Type that produces a 404 due to missing required parameter doesn't match any defined URL rule
+GET {{host}}/connection_type
+Accept: application/json
+
+###
+# Get request for a single Connection Type using a primary key.
+GET {{host}}/connection_type/8
+Accept: application/json
+
+###
+# Get request for getting all Connection Types with no filters.
+GET {{host}}/connection_types
+Accept: application/json
+
+###
+# Get request for getting a specific list of connection types.
+GET {{host}}/connection_types?conn_type_id=8,11
+Accept: application/json
