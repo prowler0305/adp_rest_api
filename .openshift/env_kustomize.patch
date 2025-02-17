@@ -3,6 +3,8 @@
   value:
   - name: app_env
     value: ${APP_ENV}
+  - name: config_file
+    value: ${CONFIG_FILE}
 
 - op: add
   path: /objects/0/spec/template/spec/containers/0/envFrom
@@ -11,8 +13,28 @@
       name: adp-db-secrets
 
 - op: add
+  path: /objects/0/spec/template/spec/containers/0/volumeMounts
+  value:
+    - mountPath: /opt/config_files
+      name: ${APP_NAME}-config-files
+      readOnly: true
+
+- op: add
+  path: /objects/0/spec/template/spec/volumes
+  value:
+    - configMap:
+        name: config-file
+      name: ${APP_NAME}-config-files
+
+- op: add
   path: /parameters/-
   value:
     description: Flask application environment configuration settings. (i.e. config.QaConfig)
     name: APP_ENV
     required: true
+- op: add
+  path: /parameters/-
+  value:
+    description: Configuration file that affects application runtime execution.
+    displayName: CONFIGURATION FILE
+    name: CONFIG_FILE
