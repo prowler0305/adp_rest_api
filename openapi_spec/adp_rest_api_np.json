@@ -204,6 +204,7 @@
         "required": true,
         "schema": {
           "type": "string",
+          "enum": ["baseline", "realtime"],
           "example": "baseline"
         }
       },
@@ -1632,7 +1633,8 @@
         "operationId": "get_methodology_def",
         "description": "Returns a single baseline or realtime methodology definition.",
         "parameters": [
-          {"$ref": "#/components/parameters/MethodTypePathIdRequired"}
+          {"$ref": "#/components/parameters/MethodTypePathIdRequired"},
+          {"$ref": "#/components/parameters/RunTypePathRequired"}
         ],
         "responses": {
           "200": {
