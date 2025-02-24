@@ -49,15 +49,6 @@
           "example": false
         }
       },
-      "DetectionId": {
-        "name": "detection_id",
-        "in": "query",
-        "description": "Numeric Identification number.",
-        "schema": {
-          "type": "integer",
-          "example": "10379"
-        }
-      },
       "DetectionIdRequired": {
         "name": "detection_id",
         "in": "query",
@@ -68,9 +59,37 @@
           "example": "10379"
         }
       },
+      "DetectionIdIntPathRequired": {
+        "name": "detection_id",
+        "in": "path",
+        "description": "Numeric Identification number.",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "example": "1"
+        }
+      },
+      "DetectionId": {
+        "name": "detection_id",
+        "in": "query",
+        "description": "Can be a single ID or a comma separate list of definition IDs.",
+        "schema": {
+          "type": "string",
+          "example": "1 or 1,2,3,...."
+        }
+      },
       "ConnectTypeId": {
         "name": "conn_type_id",
         "in": "query",
+        "description": "Can be a single ID or a comma separate list of connection type definition IDs.",
+        "schema": {
+          "type": "string",
+          "example": "10 or 1,2,3,...."
+        }
+      },
+      "ConnectTypeIdIntRequired": {
+        "name": "conn_type_id",
+        "in": "path",
         "description": "Numeric Identification number of a connection type definition.",
         "required": true,
         "schema": {
@@ -78,42 +97,114 @@
           "example": "10"
         }
       },
+      "ConnectionTypeName": {
+        "name": "conn_type_name",
+        "in": "query",
+        "description": "The Connection Type definitions configured name to further filter the results for. This can be a specific name or can use database LIKE statement syntax (i.e. Test Bayesnet%)",
+        "schema": {
+          "type": "string",
+          "example": "%Test%"
+        }
+      },
+      "ConnectionTypeNameRegex": {
+        "name": "conn_type_name_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Test .\\d+"
+        }
+      },
+      "ConnectionTypeStatus": {
+        "name": "conn_type_status",
+        "in": "query",
+        "description": "A valid Connection Type Status of which to filter results.",
+        "schema": {
+          "type": "string",
+          "example": "Defined"
+        }
+      },
       "ConnectId": {
         "name": "conn_id",
         "in": "query",
-        "description": "Numeric Identification number of a connection definition.",
+        "description": "Can be a single ID or a comma separate list of connection definition IDs.",
         "schema": {
-          "type": "integer",
-          "example": "10"
+          "type": "string",
+          "example": "10 or 1,2,3,...."
         }
       },
-      "ConnectIdRequired": {
+      "ConnectIdIntRequired": {
         "name": "conn_id",
-        "in": "query",
+        "in": "path",
         "description": "Numeric Identification number of a connection definition.",
         "required": true,
         "schema": {
           "type": "integer",
           "example": "10"
+        }
+      },
+      "ConnectionDefName": {
+        "name": "connection_name",
+        "in": "query",
+        "description": "The Connection definitions configured name to further filter the results for. This can be a specific name or can use database LIKE statement syntax (i.e. Test Bayesnet%)",
+        "schema": {
+          "type": "string",
+          "example": "%Test%"
+        }
+      },
+      "ConnectionDefNameRegex": {
+        "name": "connection_name_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Test .\\d+"
+        }
+      },
+      "ConnectionDefStatus": {
+        "name": "conn_status",
+        "in": "query",
+        "description": "A valid Connection Type Status of which to filter results.",
+        "schema": {
+          "type": "string",
+          "example": "Defined"
+        }
+      },
+      "ParametersRegex": {
+        "name": "parameters_regex",
+        "in": "query",
+        "description": "Allows for searching the _json columns to find a match using a regex pattern.",
+        "schema": {
+          "type": "string"
         }
       },
       "MethodTypeId": {
         "name": "methodology_id",
         "in": "query",
-        "description": "Numeric Identification number of a methodology type definition.",
+        "description": "Can be a single ID or a comma separate list of connection definition IDs.",
         "schema": {
-          "type": "integer",
-          "example": "10"
+          "type": "string",
+          "example": "10 or 1,2,3,...."
         }
       },
-      "MethodTypeIdRequired": {
+      "MethodTypePathIdRequired": {
         "name": "methodology_id",
-        "in": "query",
+        "in": "path",
         "description": "Numeric Identification number of a methodology type definition.",
         "required": true,
         "schema": {
           "type": "integer",
           "example": "10"
+        }
+      },
+      "RunTypePathRequired": {
+        "name": "runtype",
+        "in": "path",
+        "description": "Indicates the type of data baseline or realtime data.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "baseline"
         }
       },
       "TimeAggregation": {
@@ -171,43 +262,6 @@
           "example": "source_query_*"
         }
       },
-      "InstanceId": {
-        "name": "instance_id",
-        "in": "query",
-        "description": "The unique instance ID that identifies the specific measurement during a specific processing occurrence of a KPI ID.",
-        "schema": {
-          "type": "string",
-          "example": "MJPO4wjXVDtM"
-        }
-      },
-      "InstanceIdRegex": {
-        "name": "instance_id_regex",
-        "in": "query",
-        "description": "A regex based string that can be used to find matching measurements during a specific processing occurrence of a KPI ID.",
-        "schema": {
-          "type": "string",
-          "example": "MJPO4*"
-        }
-      },
-      "KpiSubKeyRequired": {
-        "name": "kpi_subkey",
-        "in": "query",
-        "description": "The KPI IDs subkey value to further filter the results for.",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "example": "V"
-        }
-      },
-      "KpiSubKey": {
-        "name": "kpi_subkey",
-        "in": "query",
-        "description": "The KPI IDs subkey value to further filter the results for.",
-        "schema": {
-          "type": "string",
-          "example": "V"
-        }
-      },
       "DetectionGroupRequired": {
         "name": "detection_group",
         "in": "query",
@@ -254,6 +308,87 @@
           "example": "Test Bayesnet.\\d+"
         }
       },
+      "Description": {
+        "name": "description",
+        "in": "query",
+        "description": "The definitions description field. This can be a specific string or can use database LIKE statement syntax (i.e. Test Bayesnet%)",
+        "schema": {
+          "type": "string",
+          "example": "Test Bayesnet%"
+        }
+      },
+      "DescriptionRegex": {
+        "name": "description_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Test Bayesnet.\\d+"
+        }
+      },
+      "DetectionNotes": {
+        "name": "detection_notes",
+        "in": "query",
+        "description": "The definitions notes field. This can be a specific string or can use database LIKE statement syntax (i.e. Test Bayesnet%)",
+        "schema": {
+          "type": "string",
+          "example": "Test Bayesnet%"
+        }
+      },
+      "DetectionNotesRegex": {
+        "name": "detection_notes_regex",
+        "in": "query",
+        "description": "A regex based string that can be used to filter matching results.",
+        "schema": {
+          "type": "string",
+          "example": "Test Bayesnet.\\d+"
+        }
+      },
+      "DetectionDefStatus": {
+        "name": "detection_status",
+        "in": "query",
+        "description": "A valid Detection Definition Status of which to filter results.",
+        "schema": {
+          "type": "string",
+          "example": "Proposed"
+        }
+      },
+      "BaselineMethodologyId": {
+        "name": "baseline_methodology_id",
+        "in": "query",
+        "description": "Numeric identification of the methodology type definition used for baseline data generation.",
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "BaselineConnId": {
+        "name": "baseline_conn_id",
+        "in": "query",
+        "description": "Numeric identification of the connection definition the baseline data generation will use.",
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "RealtimeMethodologyId": {
+        "name": "realtime_methodology_id",
+        "in": "query",
+        "description": "Numeric identification of the methodology type definition used for realtime data generation.",
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
+      "RealtimeConnId": {
+        "name": "realtime_conn_id",
+        "in": "query",
+        "description": "Numeric identification of the connection definition the realtime data generation will use.",
+        "schema": {
+          "type": "integer",
+          "example": "10"
+        }
+      },
       "ResultsStartTimeUTCRequired": {
         "name": "start_time",
         "in": "query",
@@ -292,17 +427,17 @@
           "example": "Route * Size"
         }
       },
-      "KpiUnitLabel": {
-        "name": "kpi_unit_label",
+      "UnitLabel": {
+        "name": "unit_label",
         "in": "query",
-        "description": "The KPI IDs unit label to filter on.",
+        "description": "The definitions unit label to filter on.",
         "schema": {
           "type": "string",
           "example": "Count"
         }
       },
-      "KpiUnitLabelRegex": {
-        "name": "kpi_unit_label_regex",
+      "UnitLabelRegex": {
+        "name": "unit_label_regex",
         "in": "query",
         "description": "A regex based string that can be used to filter matching results.",
         "schema": {
@@ -319,32 +454,32 @@
           "example": "\"5M"
         }
       },
-      "KpiParametersRegex": {
-        "name": "kpi_parameters_json_regex",
-        "in": "query",
-        "description": "A regex based string that can be used to filter matching results. Typically used to match on a specific KPI Parameters key in the JSON (e.g. \"P_FILTER_STRING).\n **Note: Double quoting the key needed will improve the accuracy of the match.**",
-        "schema": {
-          "type": "string",
-          "example": "\"P_FILTER_STRING"
-        }
-      },
-      "KpiStatus": {
-        "name": "kpi_status",
-        "in": "query",
-        "description": "A valid KPI Status of which to filter results.",
-        "schema": {
-          "type": "string",
-          "example": "SMA-Proposed"
-        }
-      },
-      "KpiStatusRequired": {
-        "name": "kpi_status",
-        "in": "query",
+      "DetectionStatusPathRequired": {
+        "name": "detection_status",
+        "in": "path",
+        "description": "A valid Detection Status of which to filter results.",
         "required": true,
-        "description": "A valid KPI Status of which to filter results.",
         "schema": {
           "type": "string",
-          "example": "SMA-Proposed"
+          "example": "Proposed"
+        }
+      },
+      "DetectionStatus": {
+        "name": "detection_status",
+        "in": "query",
+        "description": "A single status or comma separated list of valid Detection Statuses of which to filter results.",
+        "schema": {
+          "type": "string",
+          "example": "Active or Active,Proposed,...."
+        }
+      },
+      "DetectionStatusRegex": {
+        "name": "detection_status_regex",
+        "in": "query",
+        "description": "A valid regex pattern to filter results with on the Detection Status.",
+        "schema": {
+          "type": "string",
+          "example": "Act.*"
         }
       },
       "CIName": {
@@ -363,24 +498,6 @@
         "schema": {
           "type": "string",
           "example": "GAATLA01*"
-        }
-      },
-      "KpiCategory": {
-        "name": "kpi_category",
-        "in": "query",
-        "description": "The category a KPI ID was configured with.",
-        "schema": {
-          "type": "string",
-          "example": "SMA NOKIA BORDER P ROUTER"
-        }
-      },
-      "KpiCategoryRegex": {
-        "name": "kpi_category_regex",
-        "in": "query",
-        "description": "A regex based string that can be used to filter matching results.",
-        "schema": {
-          "type": "string",
-          "example": "SMA NOKIA*"
         }
       },
       "DateTimeRequired": {
@@ -480,7 +597,7 @@
           }
         }
       },
-      "AdpDefinitionSchema": {
+      "DetectionDefinitionSchema": {
         "allOf": [
           {
             "$ref": "#/components/schemas/EmailAddrSchema"
@@ -492,39 +609,69 @@
           "detection_id": {
             "type": "integer"
           },
-          "kpi_name": {
+          "detection_name": {
             "type": "string"
           },
-          "kpi_status": {
+          "detection_status": {
             "type": "string"
           },
-          "kpi_parameters_json": {
+          "detection_parameters_json": {
             "type": "object",
             "description": "A json serialized string",
             "additionalProperties": {
               "type": "string"
             }
           },
-          "kpi_time_agg_json": {
+          "baseline_parameters_json": {
             "type": "object",
             "description": "A json serialized string",
             "additionalProperties": {
               "type": "string"
             }
           },
-          "kpi_unit_label": {
+          "baseline_time_agg_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "realtime_parameters_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "realtime_time_agg_json": {
+            "type": "object",
+            "description": "A json serialized string",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "unit_label": {
             "type": "string"
           },
-          "kpi_methodology_id": {
-            "type": "integer"
-          },
-          "conn_id": {
-            "type": "integer"
-          },
-          "kpi_notes": {
+          "description": {
             "type": "string"
           },
-          "kpi_conn_settings_json": {
+          "detection_notes": {
+            "type": "string"
+          },
+          "baseline_methodology_id": {
+            "type": "integer"
+          },
+          "baseline_conn_id": {
+            "type": "integer"
+          },
+          "realtime_methodology_id": {
+            "type": "integer"
+          },
+          "realtime_conn_id": {
+            "type": "integer"
+          },
+          "conn_settings_json": {
             "type": "object",
             "description": "A json serialized string",
             "additionalProperties": {
@@ -537,21 +684,39 @@
           "last_update_date": {
             "type": "string"
           },
-          "methodology_type_detail": {
-            "type": "object",
-            "additionalProperties": {
-              "$ref": "#/components/schemas/MethodologyTypeSchema"
-            }
-          },
-          "connection_def": {
+          "baseline_connection_def": {
             "type": "object",
             "additionalProperties": {
               "$ref": "#/components/schemas/ConnectionDefSchema"
             }
+          },
+          "realtime_connection_def": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ConnectionDefSchema"
+            }
+          },
+          "detection_status_detail": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DetectionStatusSchema"
+            }
+          },
+          "baseline_methodology_detail": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/BaselineMethodologySchema"
+            }
+          },
+          "realtime_methodology_detail": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RealtimeMethodologySchema"
+            }
           }
         }
       },
-      "AdpDefinitionPaginationSchema": {
+      "DetectionDefinitionPaginationSchema": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PaginationSchema"
@@ -562,13 +727,34 @@
             "type": "array",
             "items":
             {
-              "$ref": "#/components/schemas/AdpDefinitionSchema"
+              "$ref": "#/components/schemas/DetectionDefinitionSchema"
             }
-          },
-          "time_formatter": {
-            "type": "string"
           }
         }
+      },
+      "BaselineMethodologySchema": {
+        "properties": {
+          "baseline_methodology_id": {
+            "type": "integer"
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MethodologyTypeSchema"
+          }
+        ]
+      },
+      "RealtimeMethodologySchema": {
+        "properties": {
+          "realtime_methodology_id": {
+            "type": "integer"
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MethodologyTypeSchema"
+          }
+        ]
       },
       "MethodologyTypeSchema": {
         "allOf": [
@@ -578,13 +764,7 @@
         ],
         "type": "object",
         "properties": {
-          "methodology_id": {
-            "type": "integer"
-          },
           "methodology_name": {
-            "type": "string"
-          },
-          "kpi_type": {
             "type": "string"
           },
           "methodology_status": {
@@ -628,18 +808,6 @@
           "conn_status": {
             "type": "string"
           },
-          "schema": {
-            "type": "string"
-          },
-          "realm": {
-            "type": "string"
-          },
-          "fqdn": {
-            "type": "string"
-          },
-          "topiclist": {
-            "type": "string"
-          },
           "connection_parameters_json": {
             "type": "object",
             "description": "A json serialized string",
@@ -649,13 +817,6 @@
           },
           "connection_notes": {
             "type": "string"
-          },
-          "conn_settings_json": {
-            "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
           },
           "rec_create_date": {
             "type": "string"
@@ -672,11 +833,6 @@
         }
       },
       "ConnectionTypeSchema": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/EmailAddrSchema"
-          }
-        ],
         "type": "object",
         "properties": {
           "conn_type_id": {
@@ -691,29 +847,18 @@
           "driver": {
             "type": "string"
           },
-          "url_template": {
-            "type": "string"
-          },
-          "conn_variable_list": {
-            "type": "string"
-          },
-          "conn_type_parameters_json": {
-            "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
-          "conn_type_notes": {
-            "type": "string"
-          },
           "rec_create_date": {
             "type": "string"
           },
           "last_update_date": {
             "type": "string"
           }
-        }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmailAddrSchema"
+          }
+        ]
       },
       "EmailAddrSchema": {
         "type": "object",
@@ -728,35 +873,6 @@
             "type": "string"
           },
           "update_by_email_addr": {
-            "type": "string"
-          }
-        }
-      },
-      "MeasurementSchema": {
-        "type": "object",
-        "properties": {
-          "kpi_id": {
-            "type": "integer"
-          },
-          "time_aggregation": {
-            "type": "string"
-          },
-          "instance_id": {
-            "type": "string"
-          },
-          "measurement_time": {
-            "type": "string"
-          },
-          "measurement_name": {
-            "type": "string"
-          },
-          "measurement_value": {
-            "type": "integer"
-          },
-          "measurement_type": {
-            "type": "string"
-          },
-          "last_run_utc": {
             "type": "string"
           }
         }
@@ -913,6 +1029,80 @@
           }
         }
       },
+      "BaselineResultsSchema": {
+        "type": "object",
+        "properties": {
+          "detection_id": {
+            "type": "integer"
+          },
+          "time_aggregation": {
+            "type": "string"
+          },
+          "detection_group": {
+            "type": "string"
+          },
+          "date_time_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detection_period_group": {
+            "type": "string"
+          },
+          "date_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detection_name": {
+            "type": "string"
+          },
+          "expected_observation_count": {
+            "type": "integer"
+          },
+          "expected_value": {
+            "type": "number",
+            "format": "float"
+          },
+          "lower_baseline": {
+            "type": "number",
+            "format": "float"
+          },
+          "metric_value": {
+            "type": "number"
+          },
+          "upper_baseline": {
+            "type": "number",
+            "format": "float"
+          },
+          "period_group_count": {
+            "type": "number",
+            "format": "float"
+          },
+          "days_in_baseline": {
+            "type": "integer"
+          },
+          "meta_data_json": {
+            "type": "string",
+            "description":"A json serialized string"
+          },
+          "uscc_ci_name": {
+            "type": "string"
+          },
+          "rec_create_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date/Time string in iso8601 format"
+          },
+          "last_update_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date/Time string in iso8601 format"
+          },
+          "baseline_transition_date": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "PaginationSchema": {
         "type": "object",
         "properties": {
@@ -939,25 +1129,6 @@
           },
           "total": {
             "type": "integer"
-          }
-        }
-      },
-      "MeasurementPaginationSchema": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PaginationSchema"
-          }
-        ],
-        "properties": {
-          "items": {
-            "type": "array",
-            "items":
-            {
-              "$ref": "#/components/schemas/MeasurementSchema"
-            }
-          },
-          "time_formatter": {
-            "type": "string"
           }
         }
       },
@@ -989,6 +1160,22 @@
             "items":
             {
               "$ref": "#/components/schemas/AnomalousResultsSchema"
+            }
+          }
+        }
+      },
+      "BaselineResultsPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items":
+            {
+              "$ref": "#/components/schemas/BaselineResultsSchema"
             }
           }
         }
@@ -1065,31 +1252,17 @@
           }
         }
       },
-      "KpiStatusSchema": {
+      "DetectionStatusSchema": {
         "allOf": [
           {
             "$ref": "#/components/schemas/EmailAddrSchema"
           }
         ],
         "properties": {
-          "kpi_status": {
+          "detection_status": {
             "type": "string"
           },
           "scheduling_parameters_json": {
-            "type": "object",
-            "description":"A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
-          "status_parameters_json": {
-            "type": "object",
-            "description":"A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
-          "roles_json":{
             "type": "object",
             "description":"A json serialized string",
             "additionalProperties": {
@@ -1123,23 +1296,14 @@
           }
         }
       },
-      "AdpDefinitionDataReturned": {
-        "type": "object",
-        "description": "List of KPI Definition(s) with all their associated data.",
-        "properties": {
-          "kpi_definitions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdpDefinitionPaginationSchema"
-            }
+      "ConnectionTypeDefinitionPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
           }
-        }
-      },
-      "ConnectionTypeDefinitionDataReturned": {
-        "type": "object",
-        "description": "List of Connection Type Definition(s) data.",
+        ],
         "properties": {
-          "connection_types": {
+          "items": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConnectionTypeSchema"
@@ -1147,11 +1311,15 @@
           }
         }
       },
-      "ConnectionDefinitionDataReturned": {
-        "type": "object",
-        "description": "List of Connection Definition(s) data.",
+      "ConnectionDefinitionPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "description": "Connection Definition(s) data.",
         "properties": {
-          "connection_definitions": {
+          "items": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConnectionDefSchema"
@@ -1159,26 +1327,34 @@
           }
         }
       },
-      "MethodologyTypeDefinitionDataReturned": {
-        "type": "object",
-        "description": "List of Methodology Type Definition(s) data.",
+      "BaselineMethodologyTypeDefinitionPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "description": "Baseline Methodology Type Definition(s) data.",
         "properties": {
-          "methodology_types": {
+          "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/MethodologyTypeSchema"
+              "$ref": "#/components/schemas/BaselineMethodologySchema"
             }
           }
         }
       },
-      "MeasurementDataReturned": {
-        "type": "object",
-        "description": "List of Measurement data.",
+      "RealtimeMethodologyTypeDefinitionPaginationSchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PaginationSchema"
+          }
+        ],
+        "description": "Realtime Methodology Type Definition(s) data.",
         "properties": {
-          "kpi_measurements": {
+          "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/MeasurementPaginationSchema"
+              "$ref": "#/components/schemas/RealtimeMethodologySchema"
             }
           }
         }
@@ -1207,50 +1383,14 @@
           }
         }
       },
-      "DetectedResultsMvpDataReturned": {
+      "StatusPaginationSchema": {
         "type": "object",
-        "description": "List of Anomalous Result Data from the MVP Platform.",
-        "properties": {
-          "kpi_results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AnomalousResultsMVPPaginationSchema"
-            }
-          }
-        }
-      },
-      "DetectedResultsDataReturned": {
-        "type": "object",
-        "description": "List of Anomalous Result Data.",
-        "properties": {
-          "kpi_results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AnomalousResultsPaginationSchema"
-            }
-          }
-        }
-      },
-      "StatusDataReturned": {
-        "type": "object",
-        "description": "List of KPI Status data.",
+        "description": "Detection Definition status data.",
         "properties": {
           "kpi_status": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/KpiStatusSchema"
-            }
-          }
-        }
-      },
-      "StatusesDataReturned": {
-        "type": "object",
-        "description": "List of KPI Status data.",
-        "properties": {
-          "kpi_statuses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KpiStatusSchema"
+              "$ref": "#/components/schemas/DetectionStatusSchema"
             }
           }
         }
@@ -1300,8 +1440,8 @@
     },
     "/anomalous/results": {
       "get": {
-        "tags": ["Anomalous Results"],
-        "operationId": "get_results",
+        "tags": ["Results"],
+        "operationId": "get_anomalous_results",
         "description": "Retrieve all anomalous results that match the given filter criteria.",
         "parameters": [
           {"$ref": "#/components/parameters/DetectionIdRequired"},
@@ -1323,6 +1463,553 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AnomalousResultsPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/baseline/results": {
+      "get": {
+        "tags": ["Results"],
+        "operationId": "get_baseline_results",
+        "description": "Retrieve all baseline (forecast) results that match the given filter criteria.",
+        "parameters": [
+          {"$ref": "#/components/parameters/DetectionIdRequired"},
+          {"$ref": "#/components/parameters/ResultsStartTimeUTCRequired"},
+          {"$ref": "#/components/parameters/ResultsEndTimeUTCRequired"},
+          {"$ref": "#/components/parameters/DetectionGroup"},
+          {"$ref": "#/components/parameters/DetectionGroupRegex"},
+          {"$ref": "#/components/parameters/DetectionName"},
+          {"$ref": "#/components/parameters/DetectionNameRegex"},
+          {"$ref": "#/components/parameters/SortDescending"},
+          {"$ref": "#/components/parameters/Page"},
+          {"$ref": "#/components/parameters/PerPage"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Baseline Result Data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaselineResultsPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/connection_type/{conn_type_id}": {
+      "get": {
+        "tags": ["Connections"],
+        "operationId": "get_connection_type",
+        "description": "Returns connection type definition for a specific ID.",
+        "parameters": [
+          {"$ref": "#/components/parameters/ConnectTypeIdIntRequired"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Connection Type Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionTypeDefinitionPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/connection_types": {
+      "get": {
+        "tags": ["Connections"],
+        "operationId": "get_connection_types",
+        "description": "Returns all connection type definitions that match the given filter criteria.",
+        "parameters": [
+          {"$ref": "#/components/parameters/ConnectTypeId"},
+          {"$ref": "#/components/parameters/ConnectionTypeName"},
+          {"$ref": "#/components/parameters/ConnectionTypeNameRegex"},
+          {"$ref": "#/components/parameters/ConnectionTypeStatus"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Connection Type Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionTypeDefinitionPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/connection/{conn_id}": {
+      "get": {
+        "tags": ["Connections"],
+        "operationId": "get_connection_def",
+        "description": "Returns a single connection definition by its ID.",
+        "parameters": [
+          {"$ref": "#/components/parameters/ConnectIdIntRequired"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Connection Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionDefinitionPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/connections": {
+      "get": {
+        "tags": ["Connections"],
+        "operationId": "get_connection_defs",
+        "description": "Returns all connection definitions that match the given filter criteria.",
+        "parameters": [
+          {"$ref": "#/components/parameters/ConnectId"},
+          {"$ref": "#/components/parameters/ConnectionDefName"},
+          {"$ref": "#/components/parameters/ConnectionDefNameRegex"},
+          {"$ref": "#/components/parameters/ConnectionDefStatus"},
+          {"$ref": "#/components/parameters/ParametersRegex"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Connection Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionDefinitionPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/methodology/{runtype}/{methodology_id}": {
+      "get": {
+        "tags": ["Methodology"],
+        "operationId": "get_methodology_def",
+        "description": "Returns a single baseline or realtime methodology definition.",
+        "parameters": [
+          {"$ref": "#/components/parameters/MethodTypePathIdRequired"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Methodology Type Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {"$ref": "#/components/schemas/BaselineMethodologyTypeDefinitionPaginationSchema"},
+                    {"$ref": "#/components/schemas/RealtimeMethodologyTypeDefinitionPaginationSchema"}
+                  ]
+                },
+                "examples": {
+                  "Baseline Methodology Definition": {
+                    "value": {
+                      "baseline_methodology_id": 230,
+                      "methodology_name": "Test Baseline",
+                      "methodology_status": "Test",
+                      "methodology_json": {
+                        "KeyFields": {
+                          "D_DETECTION_ID": "Required",
+                          "D_DETECTION_NAME": "Required",
+                          "P_KPI_ID": "Required",
+                          "T_DAYSTOPULL": "Required",
+                          "T_LAST_RUN_UTC": "Required",
+                          "B_UPPER_THRESHOLD": "Required",
+                          "B_LOWER_THRESHOLD": "Optional",
+                          "T_FILTER_STRING": "Optional",
+                          "B_FILTER_STRING": "Optional",
+                          "P_FILTER_STRING": "Optional",
+                          "V_TIME_AGGREGATION": "Optional",
+                          "P_DETECTION_GROUP": "Optional",
+                          "B_INTERVAL_AGG_METHOD": "Optional",
+                          "P_ROUNDING_DECIMAL_PLACES": "Optional",
+                          "P_KPI_SUBKEY": "Optional"
+                        },
+                        "KeyFieldDefaults": {
+                          "T_FILTER_STRING": "",
+                          "B_FILTER_STRING": "",
+                          "P_FILTER_STRING": "",
+                          "B_INTERVAL_AGG_METHOD": "SUM",
+                          "B_LOWER_THRESHOLD": "0",
+                          "P_KPI_SUBKEY": "V",
+                          "P_DETECTION_GROUP": "KPI_GROUP",
+                          "P_ROUNDING_DECIMAL_PLACES": 5
+                        },
+                        "ValidForConnectionTypes": [
+                          8
+                        ],
+                        "ValidForConnectionDefinitions": [
+                          4,
+                          20
+                        ],
+                        "ValidForRealtimeMethodologyIds": [
+
+                        ],
+                        "handler": {
+                          "type": "internal"
+                        }
+                      },
+                      "methodology_notes": "1220\tFixed Threshold\tTest\t\"{'kpi_id': R_KPI_ID,\n 'time_aggregation': 'V_TIME_AGGREGATION',\n 'start_time_utc': 'R_LAST_RUN_UTC',\n 'kpi_subkey': 'R_KPI_SUBKEY',\n 'end_time_utc': 'V_END_TIME_UTC'\n }\n \n \"\t{\n  \"KeyFields\": {\n    \"V_DETECTION_ID\": \"Optional\",\n    \"R_DETECTION_GROUP\": \"Optional\",\n    \"R_DATE_TIME_UTC\": \"Required\",\n    \"R_DATE_TIME_LOCAL\": \"Optional\",\n    \"T_SOURCE_TABLE\": \"Optional\",\n    \"D_DETECTION_NAME\": \"Optional\",\n    \"D_UNIT_LABEL\": \"Required\",\n    \"R_VALUE_FORMULA\": \"Required\",\n    \"D_DETECTION_STATUS\": \"Required\",\n    \"T_DAYSTOPULL\": \"Required\",\n    \"T_LAST_RUN_UTC\": \"Required\",\n    \"R_RAW_RECORD_INSERT_TIME_COL\": \"Optional\",\n    \"T_FILTER_STRING\": \"Optional\",\n    \"R_SMA_NAME\": \"Optional\",\n    \"R_FILTER_STRING\": \"Optional\",\n    \"R_USCC_CI_NAME\": \"Optional\",\n    \"V_TIME_AGGREGATION\": \"Optional\",\n    \"V_END_TIME_UTC\": \"Optional\",\n    \"R_INTERVAL_AGG_METHOD\": \"Optional\",\n    \"R_KPI_LABEL\": \"Optional\"\n  },\n  \"DestinationFields\": {\n    \"TIME_AGGREGATION\": \"V_TIME_AGGREGATION\",\n    \"DETECTION_GROUP\": \"parseDetectionGroup('R_DETECTION_GROUP')\"\n  },\n  \"KeyFieldDefaults\": {\n    \"T_FILTER_STRING\": \"\",\n    \"R_FILTER_STRING\": \"\",\n    \"R_SMA_NAME\": \"\",\n    \"R_USCC_CI_NAME\": \"\",\n    \"R_KPI_LABEL\": \"\"\n  },\n  \"ValidForConnectionTypes\": [\n    8\n  ],\n  \"ValidForConnectionDefinitions\": [\n    4,\n    20\n  ]\n}\tbrent.amos@uscellular.com,andrew.spear@uscellular.com\tbrent.amos@uscellular.com,andrew.spear@uscellular.com\tbrent.amos@uscellular.com\t{\n  \"DESCRIPTION\": \"This methodology is intended for test purposes and should never be used for production definitions.  It demonstratates the use case for populating a template that is a SQL type statement for purposes of executing the sql to generate a self contained result set that only has the 'future timestamps populated per detection group' and should be ready to write to baseline_results\",\n  \"ADDITIONAL_DETAILS\": \"Fields identified as optional in the Methodology_JSON could have a default value assigned from a different subkey or the template can assign the appropriate defaults (TBD), code may need to build and substitute the defaults into the template in case the default is a reference to the content that is represented by a Required Key \"\n}\t2024-10-10 15:45:00.0\t2024-10-10 15:45:00.0",
+                      "rec_create_date": "2025-01-12 14:53:00",
+                      "last_update_date": "2025-01-12 14:53:00"
+                    }
+                  },
+                  "Realtime Methodology Definition": {
+                    "value": {
+                      "realtime_methodology_id": 1000,
+                      "methodology_name": "Test Realtime",
+                      "methodology_status": "Test",
+                      "methodology_json": {
+                        "KeyFields": {
+                          "D_DETECTION_ID": "Required",
+                          "D_DETECTION_NAME": "Required",
+                          "P_KPI_ID": "Required",
+                          "T_DAYSTOPULL": "Required",
+                          "T_LAST_RUN_UTC": "Required",
+                          "R_UPPER_THRESHOLD": "Required",
+                          "R_LOWER_THRESHOLD": "Optional",
+                          "T_FILTER_STRING": "Optional",
+                          "R_FILTER_STRING": "Optional",
+                          "P_FILTER_STRING": "Optional",
+                          "V_TIME_AGGREGATION": "Optional",
+                          "P_DETECTION_GROUP": "Optional",
+                          "R_INTERVAL_AGG_METHOD": "Optional",
+                          "P_ROUNDING_DECIMAL_PLACES": "Optional",
+                          "P_KPI_SUBKEY": "Optional"
+                        },
+                        "KeyFieldDefaults": {
+                          "T_FILTER_STRING": "",
+                          "R_FILTER_STRING": "",
+                          "P_FILTER_STRING": "",
+                          "R_INTERVAL_AGG_METHOD": "SUM",
+                          "R_LOWER_THRESHOLD": "0",
+                          "P_KPI_SUBKEY": "V",
+                          "P_DETECTION_GROUP": "KPI_GROUP",
+                          "P_ROUNDING_DECIMAL_PLACES": 5
+                        },
+                        "ValidForConnectionTypes": [
+                          8
+                        ],
+                        "ValidForConnectionDefinitions": [
+                          4,
+                          20
+                        ],
+                        "handler": {
+                          "type": "fixed"
+                        }
+                      },
+                      "methodology_notes": {
+                        "DESCRIPTION": "This methodology is intended for test purposes and should never be used for production definitions.  It demonstratates the use case for populating a template that is a SQL type statement for purposes of executing the sql to generate a self contained result set that only has the 'future timestamps populated per detection group' and should be ready to write to baseline_results",
+                        "ADDITIONAL_DETAILS": "Fields identified as optional in the Methodology_JSON could have a default value assigned from a different subkey or the template can assign the appropriate defaults (TBD), code may need to build and substitute the defaults into the template in case the default is a reference to the content that is represented by a Required Key "
+                      },
+                      "rec_create_date": "2024-10-10 15:45:00",
+                      "last_update_date": "2025-01-12 14:53:00"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/methodologies/{runtype}": {
+      "get": {
+        "tags": ["Methodology"],
+        "operationId": "get_methodology_defs",
+        "description": "Returns multiple baseline or realtime methodology definitions.",
+        "parameters": [
+          {"$ref": "#/components/parameters/MethodTypeId"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Methodology Type Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {"$ref": "#/components/schemas/BaselineMethodologyTypeDefinitionPaginationSchema"},
+                    {"$ref": "#/components/schemas/RealtimeMethodologyTypeDefinitionPaginationSchema"}
+                  ]
+                },
+                "examples": {
+                  "Baseline Methodology Definition": {
+                    "value": {
+                      "baseline_methodology_id": 230,
+                      "methodology_name": "Test Baseline",
+                      "methodology_status": "Test",
+                      "methodology_json": {
+                        "KeyFields": {
+                          "D_DETECTION_ID": "Required",
+                          "D_DETECTION_NAME": "Required",
+                          "P_KPI_ID": "Required",
+                          "T_DAYSTOPULL": "Required",
+                          "T_LAST_RUN_UTC": "Required",
+                          "B_UPPER_THRESHOLD": "Required",
+                          "B_LOWER_THRESHOLD": "Optional",
+                          "T_FILTER_STRING": "Optional",
+                          "B_FILTER_STRING": "Optional",
+                          "P_FILTER_STRING": "Optional",
+                          "V_TIME_AGGREGATION": "Optional",
+                          "P_DETECTION_GROUP": "Optional",
+                          "B_INTERVAL_AGG_METHOD": "Optional",
+                          "P_ROUNDING_DECIMAL_PLACES": "Optional",
+                          "P_KPI_SUBKEY": "Optional"
+                        },
+                        "KeyFieldDefaults": {
+                          "T_FILTER_STRING": "",
+                          "B_FILTER_STRING": "",
+                          "P_FILTER_STRING": "",
+                          "B_INTERVAL_AGG_METHOD": "SUM",
+                          "B_LOWER_THRESHOLD": "0",
+                          "P_KPI_SUBKEY": "V",
+                          "P_DETECTION_GROUP": "KPI_GROUP",
+                          "P_ROUNDING_DECIMAL_PLACES": 5
+                        },
+                        "ValidForConnectionTypes": [
+                          8
+                        ],
+                        "ValidForConnectionDefinitions": [
+                          4,
+                          20
+                        ],
+                        "ValidForRealtimeMethodologyIds": [
+
+                        ],
+                        "handler": {
+                          "type": "internal"
+                        }
+                      },
+                      "methodology_notes": "1220\tFixed Threshold\tTest\t\"{'kpi_id': R_KPI_ID,\n 'time_aggregation': 'V_TIME_AGGREGATION',\n 'start_time_utc': 'R_LAST_RUN_UTC',\n 'kpi_subkey': 'R_KPI_SUBKEY',\n 'end_time_utc': 'V_END_TIME_UTC'\n }\n \n \"\t{\n  \"KeyFields\": {\n    \"V_DETECTION_ID\": \"Optional\",\n    \"R_DETECTION_GROUP\": \"Optional\",\n    \"R_DATE_TIME_UTC\": \"Required\",\n    \"R_DATE_TIME_LOCAL\": \"Optional\",\n    \"T_SOURCE_TABLE\": \"Optional\",\n    \"D_DETECTION_NAME\": \"Optional\",\n    \"D_UNIT_LABEL\": \"Required\",\n    \"R_VALUE_FORMULA\": \"Required\",\n    \"D_DETECTION_STATUS\": \"Required\",\n    \"T_DAYSTOPULL\": \"Required\",\n    \"T_LAST_RUN_UTC\": \"Required\",\n    \"R_RAW_RECORD_INSERT_TIME_COL\": \"Optional\",\n    \"T_FILTER_STRING\": \"Optional\",\n    \"R_SMA_NAME\": \"Optional\",\n    \"R_FILTER_STRING\": \"Optional\",\n    \"R_USCC_CI_NAME\": \"Optional\",\n    \"V_TIME_AGGREGATION\": \"Optional\",\n    \"V_END_TIME_UTC\": \"Optional\",\n    \"R_INTERVAL_AGG_METHOD\": \"Optional\",\n    \"R_KPI_LABEL\": \"Optional\"\n  },\n  \"DestinationFields\": {\n    \"TIME_AGGREGATION\": \"V_TIME_AGGREGATION\",\n    \"DETECTION_GROUP\": \"parseDetectionGroup('R_DETECTION_GROUP')\"\n  },\n  \"KeyFieldDefaults\": {\n    \"T_FILTER_STRING\": \"\",\n    \"R_FILTER_STRING\": \"\",\n    \"R_SMA_NAME\": \"\",\n    \"R_USCC_CI_NAME\": \"\",\n    \"R_KPI_LABEL\": \"\"\n  },\n  \"ValidForConnectionTypes\": [\n    8\n  ],\n  \"ValidForConnectionDefinitions\": [\n    4,\n    20\n  ]\n}\tbrent.amos@uscellular.com,andrew.spear@uscellular.com\tbrent.amos@uscellular.com,andrew.spear@uscellular.com\tbrent.amos@uscellular.com\t{\n  \"DESCRIPTION\": \"This methodology is intended for test purposes and should never be used for production definitions.  It demonstratates the use case for populating a template that is a SQL type statement for purposes of executing the sql to generate a self contained result set that only has the 'future timestamps populated per detection group' and should be ready to write to baseline_results\",\n  \"ADDITIONAL_DETAILS\": \"Fields identified as optional in the Methodology_JSON could have a default value assigned from a different subkey or the template can assign the appropriate defaults (TBD), code may need to build and substitute the defaults into the template in case the default is a reference to the content that is represented by a Required Key \"\n}\t2024-10-10 15:45:00.0\t2024-10-10 15:45:00.0",
+                      "rec_create_date": "2025-01-12 14:53:00",
+                      "last_update_date": "2025-01-12 14:53:00"
+                    }
+                  },
+                  "Realtime Methodology Definition": {
+                    "value": {
+                      "realtime_methodology_id": 1000,
+                      "methodology_name": "Test Realtime",
+                      "methodology_status": "Test",
+                      "methodology_json": {
+                        "KeyFields": {
+                          "D_DETECTION_ID": "Required",
+                          "D_DETECTION_NAME": "Required",
+                          "P_KPI_ID": "Required",
+                          "T_DAYSTOPULL": "Required",
+                          "T_LAST_RUN_UTC": "Required",
+                          "R_UPPER_THRESHOLD": "Required",
+                          "R_LOWER_THRESHOLD": "Optional",
+                          "T_FILTER_STRING": "Optional",
+                          "R_FILTER_STRING": "Optional",
+                          "P_FILTER_STRING": "Optional",
+                          "V_TIME_AGGREGATION": "Optional",
+                          "P_DETECTION_GROUP": "Optional",
+                          "R_INTERVAL_AGG_METHOD": "Optional",
+                          "P_ROUNDING_DECIMAL_PLACES": "Optional",
+                          "P_KPI_SUBKEY": "Optional"
+                        },
+                        "KeyFieldDefaults": {
+                          "T_FILTER_STRING": "",
+                          "R_FILTER_STRING": "",
+                          "P_FILTER_STRING": "",
+                          "R_INTERVAL_AGG_METHOD": "SUM",
+                          "R_LOWER_THRESHOLD": "0",
+                          "P_KPI_SUBKEY": "V",
+                          "P_DETECTION_GROUP": "KPI_GROUP",
+                          "P_ROUNDING_DECIMAL_PLACES": 5
+                        },
+                        "ValidForConnectionTypes": [
+                          8
+                        ],
+                        "ValidForConnectionDefinitions": [
+                          4,
+                          20
+                        ],
+                        "handler": {
+                          "type": "fixed"
+                        }
+                      },
+                      "methodology_notes": {
+                        "DESCRIPTION": "This methodology is intended for test purposes and should never be used for production definitions.  It demonstratates the use case for populating a template that is a SQL type statement for purposes of executing the sql to generate a self contained result set that only has the 'future timestamps populated per detection group' and should be ready to write to baseline_results",
+                        "ADDITIONAL_DETAILS": "Fields identified as optional in the Methodology_JSON could have a default value assigned from a different subkey or the template can assign the appropriate defaults (TBD), code may need to build and substitute the defaults into the template in case the default is a reference to the content that is represented by a Required Key "
+                      },
+                      "rec_create_date": "2024-10-10 15:45:00",
+                      "last_update_date": "2025-01-12 14:53:00"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/detection/{detection_id}": {
+      "get": {
+        "tags": ["Detection"],
+        "operationId": "get_detection_def",
+        "description": "Returns a single detection definition by its ID.",
+        "parameters": [
+          {"$ref": "#/components/parameters/DetectionIdIntPathRequired"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Detection Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetectionDefinitionPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/detections": {
+      "get": {
+        "tags": ["Detection"],
+        "operationId": "get_detection_defs",
+        "description": "Returns all detection definitions that match the given filter criteria.",
+        "parameters": [
+          {"$ref": "#/components/parameters/DetectionId"},
+          {"$ref": "#/components/parameters/DetectionName"},
+          {"$ref": "#/components/parameters/DetectionNameRegex"},
+          {"$ref": "#/components/parameters/DetectionDefStatus"},
+          {"$ref": "#/components/parameters/ParametersRegex"},
+          {"$ref": "#/components/parameters/UnitLabel"},
+          {"$ref": "#/components/parameters/UnitLabelRegex"},
+          {"$ref": "#/components/parameters/Description"},
+          {"$ref": "#/components/parameters/DescriptionRegex"},
+          {"$ref": "#/components/parameters/DetectionNotes"},
+          {"$ref": "#/components/parameters/DetectionNotesRegex"},
+          {"$ref": "#/components/parameters/BaselineMethodologyId"},
+          {"$ref": "#/components/parameters/BaselineConnId"},
+          {"$ref": "#/components/parameters/RealtimeMethodologyId"},
+          {"$ref": "#/components/parameters/RealtimeConnId"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Detection Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetectionDefinitionPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/status/{detection_status}": {
+      "get": {
+        "tags": ["Detection"],
+        "operationId": "get_detection_status",
+        "description": "Returns a single detection status definition by its status.",
+        "parameters": [
+          {"$ref": "#/components/parameters/DetectionStatusPathRequired"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Detection Status Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusPaginationSchema"
+                }
+              }
+            }
+          },
+          "204": {"$ref": "#/components/responses/noContent"},
+          "400": {"$ref": "#/components/schemas/badRequest"},
+          "404": {"$ref": "#/components/responses/notFound"},
+          "403": {"$ref": "#/components/responses/unauthorized"},
+          "5XX": {"$ref": "#/components/responses/unexpectedError"}
+        }
+      }
+    },
+    "/statuses": {
+      "get": {
+        "tags": ["Detection"],
+        "operationId": "get_detection_statuses",
+        "description": "Returns all detection status definitions that match the given filter criteria.",
+        "parameters": [
+          {"$ref": "#/components/parameters/DetectionStatus"},
+          {"$ref": "#/components/parameters/DetectionStatusRegex"},
+          {"$ref": "#/components/parameters/ParametersRegex"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful retrieval of Detection Definition data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusPaginationSchema"
                 }
               }
             }

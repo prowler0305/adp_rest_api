@@ -8,8 +8,6 @@ UNIT_CHOICES = dict(hours='hours', days='days', months='months', years='years')
 PARTITION_STRATEGY_CHOICES = ['range-date', 'list']
 
 
-
-
 class PartitioningPolicySchemaBase(CommonRequestParamsSchema, Schema):
     class Meta:
         ordered = True
