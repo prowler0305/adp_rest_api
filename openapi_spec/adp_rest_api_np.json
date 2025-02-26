@@ -214,6 +214,7 @@
         "description": "A valid choice of either 1M, 5M, QH, DY, IW, WK, MO, or YR",
         "schema": {
           "type": "string",
+          "enum": ["1M", "5M", "QH", "DY", "IW", "WK", "MO", "YR"],
           "example": "DY"
         }
       },
@@ -224,6 +225,7 @@
         "required": true,
         "schema": {
           "type": "string",
+          "enum": ["1M", "5M", "QH", "DY", "IW", "WK", "MO", "YR"],
           "example": "DY"
         }
       },
@@ -1446,6 +1448,7 @@
         "description": "Retrieve all anomalous results that match the given filter criteria.",
         "parameters": [
           {"$ref": "#/components/parameters/DetectionIdRequired"},
+          {"$ref": "#/components/parameters/TimeAggregationRequired"},
           {"$ref": "#/components/parameters/ResultsStartTimeUTCRequired"},
           {"$ref": "#/components/parameters/ResultsEndTimeUTCRequired"},
           {"$ref": "#/components/parameters/DetectionGroup"},
@@ -1483,6 +1486,7 @@
         "description": "Retrieve all baseline (forecast) results that match the given filter criteria.",
         "parameters": [
           {"$ref": "#/components/parameters/DetectionIdRequired"},
+          {"$ref": "#/components/parameters/TimeAggregationRequired"},
           {"$ref": "#/components/parameters/ResultsStartTimeUTCRequired"},
           {"$ref": "#/components/parameters/ResultsEndTimeUTCRequired"},
           {"$ref": "#/components/parameters/DetectionGroup"},

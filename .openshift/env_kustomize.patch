@@ -5,6 +5,8 @@
     value: ${APP_ENV}
   - name: config_file
     value: ${CONFIG_FILE}
+  - name: gunicorn_processes
+    value: ${GUNICORN_PROCESSES}
 
 - op: add
   path: /objects/0/spec/template/spec/containers/0/envFrom
@@ -38,3 +40,8 @@
     description: Configuration file that affects application runtime execution.
     displayName: CONFIGURATION FILE
     name: CONFIG_FILE
+- op: add
+  path: /parameters/-
+  value:
+    description: Allows to override the setting of the number of GUNICORN worker processes started as part of the application startup, which allows for more or less parallelism.
+    name: GUNICORN_PROCESSES

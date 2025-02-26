@@ -7,18 +7,21 @@
         "CONFIG_FILE": "/opt/config_files/config_file.json",
         "CPU_LIMIT": "1",
         "MEM_LIMIT": "5Gi",
-        "REPLICAS": "0"
+        "REPLICAS": "0",
+        "GUNICORN_PROCESSES": 1
       },
       "patchFile": "env_kustomize.patch",
       "dev": {
         "params": {
-          "APP_ENV": "config.DevelopmentConfig"
+          "APP_ENV": "config.DevelopmentConfig",
+          "GUNICORN_PROCESSES": 2
         }
       },
       "prod": {
         "params": {
           "APP_ENV": "config.ProductionConfig",
-          "REPLICAS": "1"
+          "REPLICAS": "1",
+          "GUNICORN_PROCESSES": 4
         }
       },
       "templateName": "dc-svc-template",
