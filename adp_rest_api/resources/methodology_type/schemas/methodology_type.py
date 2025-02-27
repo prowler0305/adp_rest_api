@@ -13,7 +13,7 @@ class MethodologyTypeSchemaBase(CommonRequestParamsSchema, Schema):
     methodology_name = fields.String()
     methodology_name_regex = fields.String(load_only=True)
     methodology_status = fields.String()
-    methodology_json = fields.String(dump_only=True)
+    methodology_json = fields.Raw(dump_only=True)
     parameters_regex = fields.String(load_only=True)
     owner_email_addr = fields.String()
     supported_by_email_addr = fields.String()

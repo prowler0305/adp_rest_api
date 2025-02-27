@@ -211,21 +211,21 @@
       "TimeAggregation": {
         "name": "time_aggregation",
         "in": "query",
-        "description": "A valid choice of either 1M, 5M, QH, DY, IW, WK, MO, or YR",
+        "description": "A valid choice of either 1M, 5M, QH, HR, DY, IW, WK, MO, or YR",
         "schema": {
           "type": "string",
-          "enum": ["1M", "5M", "QH", "DY", "IW", "WK", "MO", "YR"],
+          "enum": ["1M", "5M", "QH", "HR", "DY", "IW", "WK", "MO", "YR"],
           "example": "DY"
         }
       },
       "TimeAggregationRequired": {
         "name": "time_aggregation",
         "in": "query",
-        "description": "A valid choice of either 1M, 5M, QH, DY, IW, WK, MO, or YR",
+        "description": "A valid choice of either 1M, 5M, QH, HR, DY, IW, WK, MO, or YR",
         "required": true,
         "schema": {
           "type": "string",
-          "enum": ["1M", "5M", "QH", "DY", "IW", "WK", "MO", "YR"],
+          "enum": ["1M", "5M", "QH", "HR", "DY", "IW", "WK", "MO", "YR"],
           "example": "DY"
         }
       },
@@ -620,38 +620,23 @@
           },
           "detection_parameters_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "baseline_parameters_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "baseline_time_agg_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "realtime_parameters_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "realtime_time_agg_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "unit_label": {
             "type": "string"
@@ -676,10 +661,7 @@
           },
           "conn_settings_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "rec_create_date": {
             "type": "string"
@@ -775,10 +757,7 @@
           },
           "methodology_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "methodology_notes": {
             "type": "string"
@@ -813,10 +792,7 @@
           },
           "connection_parameters_json": {
             "type": "object",
-            "description": "A json serialized string",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "description": "Nested JSON."
           },
           "connection_notes": {
             "type": "string"
@@ -1003,8 +979,8 @@
             "type": "integer"
           },
           "meta_data_json": {
-            "type": "string",
-            "description":"A json serialized string"
+            "type": "object",
+            "description":"Nested JSON."
           },
           "uscc_ci_name": {
             "type": "string"

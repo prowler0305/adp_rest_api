@@ -31,7 +31,7 @@ class ResultsBaseSchema(CommonRequestParamsSchema, Schema):
     period_group_count = fields.Number(dump_only=True)
     days_in_baseline = fields.Integer(dump_only=True)
     meta_data = ResponseJSON(dump_only=True)
-    meta_data_json = fields.String(dump_only=True)
+    meta_data_json = fields.Raw(dump_only=True)
     uscc_ci_name = fields.String(dump_only=True)
     rec_create_date = fields.String(dump_only=True)
     last_update_date = fields.String(dump_only=True)

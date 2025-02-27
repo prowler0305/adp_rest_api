@@ -9,9 +9,9 @@ class DetectionStatusSchemaBase(CommonRequestParamsSchema, Schema):
 
     detection_status = fields.String()
     detection_status_regex = fields.String(load_only=True)
-    scheduling_parameters_json = fields.String(dump_only=True)
-    data_quality_parameters_json = fields.String(dump_only=True)
-    promotion_parameters_json = fields.String(dump_only=True)
+    scheduling_parameters_json = fields.Raw(dump_only=True)
+    data_quality_parameters_json = fields.Raw(dump_only=True)
+    promotion_parameters_json = fields.Raw(dump_only=True)
     parameters_regex = fields.String(load_only=True)
     status_is_protected = fields.String(dump_only=True)
     update_by_email_addr = fields.String(dump_only=True)

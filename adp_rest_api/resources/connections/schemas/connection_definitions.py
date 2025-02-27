@@ -21,7 +21,7 @@ class ConnectionDefinitionSchemaBase(CommonRequestParamsSchema, Schema):
     owner_email_addr = fields.String(dump_only=True)
     supported_by_email_addr = fields.String(dump_only=True)
     runerr_alert_email_addr = fields.String(dump_only=True)
-    connection_parameters_json = fields.String(dump_only=True)
+    connection_parameters_json = fields.Raw(dump_only=True)
     parameters_regex = fields.String(load_only=True)
     connection_notes = fields.String(dump_only=True)
     rec_create_date = fields.String(dump_only=True)
