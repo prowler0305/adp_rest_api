@@ -15,14 +15,14 @@
     "securitySchemes": {
       "ApiKeyAuth": {
         "type": "apiKey",
-        "in": "query",
-        "name": "user_key"
+        "in": "header",
+        "name": "X-API-KEY"
       }
     },
     "parameters": {
       "apiKey": {
         "name": "user_key",
-        "in": "query",
+        "in": "header",
         "description": "3Scale Gateway API Key",
         "required": true,
         "schema": {
@@ -1387,6 +1387,7 @@
         "description": "Backwards Compatibility for retrieving all anomalous results that match the given filter criteria that were produced by the ADP MVP",
         "parameters": [
           {"$ref": "#/components/parameters/DetectionIdRequired"},
+          {"$ref": "#/components/parameters/TimeAggregationRequired"},
           {"$ref": "#/components/parameters/ResultsStartTimeUTCRequired"},
           {"$ref": "#/components/parameters/ResultsEndTimeUTCRequired"},
           {"$ref": "#/components/parameters/DetectionGroup"},

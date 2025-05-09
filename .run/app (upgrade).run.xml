@@ -1,0 +1,32 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="app (upgrade)" type="PythonConfigurationType" factoryName="Python">
+    <module name="adp_rest_api" />
+    <option name="ENV_FILES" value="" />
+    <option name="INTERPRETER_OPTIONS" value="" />
+    <option name="PARENT_ENVS" value="true" />
+    <envs>
+      <env name="PYTHONUNBUFFERED" value="1" />
+      <env name="app_env" value="config.LocalConfig" />
+      <env name="db_host" value="sdr01edb01.uscc.com" />
+      <env name="db_port" value="5480" />
+      <env name="db_user" value="cn_db_user" />
+      <env name="db_pass" value="cn_db_user" />
+      <env name="db_name" value="cn_db" />
+    </envs>
+    <option name="SDK_HOME" value="$USER_HOME$/miniconda3/envs/adp_rest_api/bin/python" />
+    <option name="SDK_NAME" value="Python 3.6 (adp_rest_api)" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="IS_MODULE_SDK" value="true" />
+    <option name="ADD_CONTENT_ROOTS" value="true" />
+    <option name="ADD_SOURCE_ROOTS" value="true" />
+    <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app.py" />
+    <option name="PARAMETERS" value="db upgrade" />
+    <option name="SHOW_COMMAND_LINE" value="false" />
+    <option name="EMULATE_TERMINAL" value="false" />
+    <option name="MODULE_MODE" value="false" />
+    <option name="REDIRECT_INPUT" value="false" />
+    <option name="INPUT_FILE" value="" />
+    <method v="2" />
+  </configuration>
+</component>
